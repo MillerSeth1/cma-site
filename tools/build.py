@@ -2085,6 +2085,11 @@ HAT_VIEW_KEYS = {
     ("trucker", "black"): "trucker-black", ("trucker", "charcoal"): "trucker-charcoal",
     ("trucker", "navy-white"): "trucker-navy",
     ("structured", "black"): "structured-black", ("structured", "white"): "structured-white",
+    # Nov 27, 2026 Printful colors (arched design)
+    ("dad-hat", "cranberry"): "dad-cranberry", ("dad-hat", "dark-grey"): "dad-dark-grey",
+    ("dad-hat", "green-camo"): "dad-green-camo",
+    ("trucker", "cranberry"): "trucker-cranberry", ("trucker", "red"): "trucker-red",
+    ("trucker", "dark-heather-gray"): "trucker-dark-heather-gray", ("trucker", "evergreen"): "trucker-evergreen",
 }
 
 
@@ -2109,6 +2114,9 @@ def polo_views(sid, col, p, es):
     if sid not in ("polo", "womens-polo"):
         return None
     base = col["alt_es"] if es else col["alt"]
+    if not os.path.exists(os.path.join(ROOT, "assets", "img", "store", f'{col["image"]}-closeup-1024.jpg')):
+        # Printful's own photo only (no embroidery close-up exists for this color): single view
+        return None
     return [
         {"label": "Polo" if es else "Polo", "alt": base, **store_image_sources(col["image"], p)},
         {"label": "Bordado" if es else "Embroidery",

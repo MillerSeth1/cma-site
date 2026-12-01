@@ -113,6 +113,21 @@ COLOR_LABELS = {
     "stone": ("Stone", "Piedra"),
     "sport-grey": ("Sport grey", "Gris deportivo"),
     "athletic-heather": ("Athletic heather", "Gris jaspeado"),
+    # Colors added to the Printful Quick Store on Nov 27, 2026
+    "maroon": ("Maroon", "Granate"),
+    "forest-green": ("Forest green", "Verde bosque"),
+    "forest": ("Forest", "Verde bosque"),
+    "dark-heather": ("Dark heather", "Gris jaspeado oscuro"),
+    "dark-heather-gray": ("Dark heather grey", "Gris jaspeado oscuro"),
+    "royal": ("Royal blue", "Azul rey"),
+    "military-green": ("Military green", "Verde militar"),
+    "dark-chocolate": ("Dark chocolate", "Chocolate oscuro"),
+    "purple": ("Purple", "Morado"),
+    "dark-grey": ("Dark grey", "Gris oscuro"),
+    "vintage-navy": ("Vintage navy", "Navy vintage"),
+    "vintage-brown": ("Vintage brown", "Marrón vintage"),
+    "cranberry": ("Cranberry", "Arándano"),
+    "green-camo": ("Green camo", "Camuflaje verde"),
 }
 
 
@@ -764,6 +779,73 @@ def _hat_cards(products):
 _hat_cards(PRODUCTS_2026)
 
 _add_womens_youth(PRODUCTS_2026)
+
+
+# Colors Seth added to these products in the Printful Quick Store on Nov 27, 2026. Each image is
+# Printful's own photo of that color (Quick Store variant mockup; trucker side/back = Printful's
+# catalog photos of the blank), placed on the card ground by cma-merch/colors-nov30/build_colors.py.
+# (product id, style id, image prefix, EN garment phrase, ES garment phrase, [color ids])
+PRINTFUL_NOV27_COLORS = [
+    ("left-chest", "tee", "pf-left-chest-tee",
+     "tee with a small left-chest Copper Mountain Air crest",
+     "Camiseta color {c} con un pequeño emblema de Copper Mountain Air en el pecho izquierdo",
+     ["black", "maroon", "forest-green", "dark-heather", "red", "royal", "charcoal"]),
+    ("left-chest", "long-sleeve", "pf-left-chest-ls",
+     "long-sleeve shirt with a small left-chest Copper Mountain Air crest",
+     "Camiseta de manga larga color {c} con un pequeño emblema de Copper Mountain Air en el pecho izquierdo",
+     ["black", "maroon", "forest-green", "red", "royal", "military-green"]),
+    ("cma-polo", "polo", "pf-left-chest-polo",
+     "Port Authority polo with an embroidered Copper Mountain Air crest on the left chest",
+     "Polo Port Authority color {c} con un emblema bordado de Copper Mountain Air en el pecho izquierdo",
+     ["steel"]),
+    ("line-crew", "tee", "pf-line-crew-tee",
+     "tee with a left-chest Copper Mountain Air Line Crew crest",
+     "Camiseta color {c} con el emblema Line Crew de Copper Mountain Air en el pecho izquierdo",
+     ["black", "maroon", "forest-green", "dark-heather", "red", "royal", "charcoal"]),
+    ("line-crew", "long-sleeve", "pf-line-crew-ls",
+     "long-sleeve shirt with a left-chest Copper Mountain Air Line Crew crest",
+     "Camiseta de manga larga color {c} con el emblema Line Crew de Copper Mountain Air en el pecho izquierdo",
+     ["black", "maroon", "forest-green", "red", "royal", "military-green"]),
+    ("line-crew-polo", "polo", "pf-line-crew-polo",
+     "Port Authority polo with an embroidered Line Crew crest on the left chest",
+     "Polo Port Authority color {c} con el emblema Line Crew bordado en el pecho izquierdo",
+     ["red", "steel"]),
+    ("tonal-tee", "tee", "pf-fff-tee",
+     "tee printed with a subtle tonal Copper Mountain Air mark and Fuel. Freight. Flight.",
+     "Camiseta color {c} con la marca sutil de Copper Mountain Air y Fuel. Freight. Flight.",
+     ["navy", "dark-chocolate", "purple", "maroon", "forest-green", "dark-heather"]),
+    ("tonal-tee", "womens-tee", "pf-fff-womens-tee",
+     "Bella+Canvas 6110 women's heavyweight tee printed with a subtle tonal Copper Mountain Air mark and Fuel. Freight. Flight.",
+     "Camiseta de mujer Bella+Canvas 6110 color {c} con la marca sutil de Copper Mountain Air y Fuel. Freight. Flight.",
+     ["navy", "forest", "maroon", "dark-grey", "vintage-navy", "vintage-brown"]),
+    ("tonal-tee", "youth-tee", "pf-fff-youth-tee",
+     "Gildan 64000B youth softstyle tee printed with a subtle tonal Copper Mountain Air mark and Fuel. Freight. Flight.",
+     "Camiseta juvenil Gildan 64000B color {c} con la marca sutil de Copper Mountain Air y Fuel. Freight. Flight.",
+     ["navy", "purple", "royal", "red", "charcoal"]),
+    ("dad-hat", "arched", "hat-pf-arched-dad",
+     "Yupoong dad hat, front, embroidered with the arched Copper Mountain Air wordmark and CMA mark",
+     "Gorra dad Yupoong color {c}, de frente, bordada con Copper Mountain Air en arco y la marca de CMA",
+     ["cranberry", "dark-grey", "green-camo"]),
+    ("trucker-hat", "arched", "hat-pf-arched-trucker",
+     "Yupoong trucker hat, front, embroidered with the arched Copper Mountain Air wordmark and CMA mark",
+     "Gorra trucker Yupoong color {c}, de frente, bordada con Copper Mountain Air en arco y la marca de CMA",
+     ["cranberry", "red", "dark-heather-gray", "evergreen"]),
+]
+
+
+def _add_printful_nov27_colors(products):
+    by = {p_["id"]: p_ for p_ in products}
+    for pid, sid, prefix, en, es, cids in PRINTFUL_NOV27_COLORS:
+        cols = by[pid]["styles"][sid]["colors"]
+        have = {c_["id"] for c_ in cols}
+        for cid in cids:
+            if cid in have:
+                continue
+            cen, ces = COLOR_LABELS[cid]
+            cols.append(c(cid, f"{prefix}-{cid}", f"{cen} {en}", es.format(c=ces.lower())))
+
+
+_add_printful_nov27_colors(PRODUCTS_2026)
 
 
 def product_default(item):
