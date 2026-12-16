@@ -99,7 +99,7 @@
   }
 
   function normName(n) {
-    return (n || "").trim().replace(/s+/g, " ").toLowerCase();
+    return (n || "").trim().replace(/\s+/g, " ").toLowerCase();
   }
 
   async function deriveKek(secret, salt, iterations) {
