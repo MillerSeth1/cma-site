@@ -2310,6 +2310,16 @@ def _staff_payload(item, payload, es):
     }
 
 
+def staff_polo_name_html(item_id):
+    """Optional embroidered-name field. Staff page, polo cards only."""
+    fid = "staff-polo-name-" + item_id
+    return (
+        f'            <label class="staff-polo-name" for="{fid}">Name to embroider (optional)'
+        f'<input id="{fid}" class="staff-polo-name-input" type="text" maxlength="20" '
+        'autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Letters and spaces, up to 20"></label>\n'
+    )
+
+
 def staff_add_html():
     return (
         '            <div class="staff-add">\n'
@@ -2372,7 +2382,7 @@ def store_cards_html(items, p, es, buy_label, buy_note, eager_count=0, staff=Fal
                 'Retail price. Printful’s public catalog does not list a wholesale cost for this item.'
                 '</p>\n'
             )
-            action_html = staff_add_html() + flag
+            action_html = (staff_polo_name_html(item["id"]) if item["id"].endswith("polo") else "") + staff_add_html() + flag
         else:
             price_html = f"            <p class=\"price\" data-price>{price}</p>\n"
             action_html = store_buy_html(item, style, color, payload, buy_label, buy_note, es)
