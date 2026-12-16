@@ -64,6 +64,3 @@ dialog.staff-dialog::backdrop{background:rgba(10,20,27,.62)}
   dialog.staff-dialog{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
   .staff-dialog-body{max-height:100dvh;height:100%}
 }
-
-.staff-polo-name{display:flex;flex-direction:column;gap:.28rem;margin:.2rem 0 .6rem;font-size:.72rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--copper-3)}
-.staff-polo-name input{width:100%;margin:0;padding:.55rem .6rem;min-height:44px;font-weight:600;text-transform:none;letter-spacing:normal}

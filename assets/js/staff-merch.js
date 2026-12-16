@@ -330,12 +330,8 @@
     };
   }
 
-  function cleanEmbName(v) {
-    return (v || "").replace(/\s+/g, " ").trim().slice(0, 20);
-  }
-
   function lineKey(row) {
-    return [row.productId, row.styleId, row.colorId, row.size, row.embName || ""].join("|");
+    return [row.productId, row.styleId, row.colorId, row.size].join("|");
   }
 
   function qtyOf(card) {
@@ -427,7 +423,6 @@
         meta.className = "staff-line-meta";
         var retail = row.kind === "retail_placeholder" ? " · retail price, not wholesale" : "";
         meta.textContent = money(row.unitCents) + " each · " + money(row.unitCents * row.qty) + retail;
-        if (row.embName) meta.textContent += " · Name on right chest: " + row.embName;
         main.appendChild(title);
         main.appendChild(meta);
         var controls = document.createElement("div");
@@ -471,18 +466,6 @@
     var row = selection(card);
     if (!row) return;
     row.qty = qtyOf(card);
-    var nameInput = card.querySelector(".staff-polo-name-input");
-    if (nameInput) {
-      var emb = cleanEmbName(nameInput.value);
-      if (!/^[A-Za-z ]*$/.test(emb)) {
-        nameInput.setCustomValidity("Use letters and spaces only, up to 20 characters.");
-        nameInput.reportValidity();
-        return;
-      }
-      nameInput.setCustomValidity("");
-      nameInput.value = emb;
-      if (emb) row.embName = emb;
-    }
     var key = lineKey(row);
     var existing = lines.filter(function (line) { return lineKey(line) === key; })[0];
     if (existing) {
@@ -556,7 +539,6 @@
         " — line " + money(row.unitCents * row.qty) +
         retail
       );
-      if (row.embName) out.push("   Name on right chest: " + row.embName);
     });
     out.push("");
     out.push("Notes:");
