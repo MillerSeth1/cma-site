@@ -8,6 +8,7 @@ _TOOLS = os.path.dirname(os.path.abspath(__file__))
 if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 import store_catalog as storecat
+import staff_merch_costs as staffcost
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "_site")                       # build output (deployed by GitHub Actions)
@@ -49,6 +50,12 @@ PREVIEW = False                                         # True = noindex + previ
 CONTACT_TO = "operations@coppermountainair.com"
 # Contact form relay (Railway service cma-website-contact/contact-api) that emails CONTACT_TO via Resend.
 CONTACT_ENDPOINT = "https://contact-api-production-d6d93922.up.railway.app/contact"
+# Unlisted staff merch request. Not linked from nav, sitemap, or footer.
+# The relay still delivers to CONTACT_TO until it is taught this route; the
+# message names STAFF_MERCH_TO and the subject the owner asked for.
+STAFF_MERCH_SLUG = "staff-merch-k4n8q2w7"
+STAFF_MERCH_TO = "seth.miller@coppermountainair.com"
+STAFF_NAMES = ["Patty", "Martin", "Alyssa", "Randy", "Valeria", "Jennifer"]
 NOTAMS_ENDPOINT = "https://contact-api-production-d6d93922.up.railway.app/notams"
 METAR_ENDPOINT = "https://contact-api-production-d6d93922.up.railway.app/metar"
 FUEL_ENDPOINT = "https://contact-api-production-d6d93922.up.railway.app/fuel"
@@ -195,8 +202,11 @@ def canonical_url(path):
         return SITE_URL + "es/"
     return SITE_URL + path
 
+def is_staff_merch(path):
+    return en_path(path).startswith(STAFF_MERCH_SLUG + "/")
+
 def hreflang_tags(path):
-    if path == "404.html" or path.startswith("preview/"):
+    if path == "404.html" or path.startswith("preview/") or is_staff_merch(path):
         return ""
     ep = en_path(path)
     en_url = SITE_URL if ep == "index.html" else SITE_URL + ep
@@ -206,7 +216,7 @@ def hreflang_tags(path):
             f'<link rel="alternate" hreflang="x-default" href="{en_url}">\n')
 
 def lang_switch_html(path):
-    if path.startswith("preview/"):
+    if path.startswith("preview/") or is_staff_merch(path):
         return ""
     ep = en_path(path)
     if ep == "404.html":
@@ -351,7 +361,8 @@ PAGE_CSS = {
   "flight-training.html": ["assets/vendor/leaflet/leaflet.css", "assets/css/pages.css"],
   "weather.html": ["assets/vendor/leaflet/leaflet.css", "assets/css/pages.css"],
   "cargo.html": ["assets/css/pages.css"],
-  "store.html": ["assets/css/store.css"],
+    "store.html": ["assets/css/store.css"],
+    f"{STAFF_MERCH_SLUG}/index.html": ["assets/css/store.css", "assets/css/staff-merch.css"],
 }
 PAGE_JS = {
   "index.html": ["assets/js/flightplan.js", "assets/js/notams.js", "assets/js/fuel.js"],
@@ -360,6 +371,7 @@ PAGE_JS = {
   "flight-training.html": ["assets/vendor/leaflet/leaflet.js", "assets/js/kols.js"],
   "weather.html": ["assets/vendor/leaflet/leaflet.js", "assets/js/kols.js"],
   "store.html": ["assets/js/store.js"],
+  f"{STAFF_MERCH_SLUG}/index.html": ["assets/js/staff-merch.js"],
   # gallery lightbox is the shared assets/js/lightbox.js included on every page
 }
 
@@ -385,7 +397,7 @@ def head(title, desc, path, p, extra_ld=None, og_type="website", og_img=None, og
     if is_es():
         biz["description"] = "Combustible (Jet A y 100LL), servicios de FBO, instrucción de vuelo FAA Part 61, y carga aérea y terrestre en el Aeropuerto Internacional de Nogales (KOLS) en Nogales, Arizona."
     ld = [biz] + ([extra_ld] if extra_ld else [])
-    robots = '<meta name="robots" content="noindex, nofollow">\n' if (PREVIEW or path.startswith("preview/")) else ''
+    robots = '<meta name="robots" content="noindex, nofollow">\n' if (PREVIEW or path.startswith("preview/") or is_staff_merch(path)) else ''
     locale = "es_MX" if is_es() else "en_US"
     locale_alt = "en_US" if is_es() else "es_MX"
     hreflang = hreflang_tags(path)
@@ -2270,7 +2282,59 @@ def store_buy_html(item, style, color, payload, buy_label, buy_note, es):
     )
 
 
-def store_cards_html(items, p, es, buy_label, buy_note, eager_count=0):
+def _staff_payload(item, payload, es):
+    """Add CMA cost fields. Only used for the unlisted staff page."""
+    name = item["name_es"] if es else item["name"]
+    if payload:
+        payload = json.loads(json.dumps(payload))
+        payload["name"] = name
+        for sid, st in payload["styles"].items():
+            spec = staffcost.COSTS[staffcost.cost_key(item, sid)]
+            st["costKind"] = spec["kind"]
+            st["costCents"] = spec["sizes"]
+            if spec.get("by_color"):
+                st["costByColor"] = spec["by_color"]
+            if spec.get("note"):
+                st["costNote"] = spec["note"]
+        return payload
+    spec = staffcost.COSTS[staffcost.cost_key(item, item.get("kind"))]
+    return {
+        "id": item["id"],
+        "name": name,
+        "simple": True,
+        "costKind": spec["kind"],
+        "costCents": spec["sizes"],
+        "costNote": spec.get("note") or "",
+        "styles": {},
+    }
+
+
+def staff_add_html():
+    return (
+        '            <div class="staff-add">\n'
+        '              <label class="qty">Qty'
+        '<input class="opt-qty" type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="Quantity"></label>\n'
+        '              <button type="button" class="btn btn-primary staff-add-btn">Add to request</button>\n'
+        '            </div>\n'
+    )
+
+
+def _check_staff_costs(items):
+    for item in items:
+        if item.get("picker") != "apparel":
+            staffcost.unit(item["kind"], "", "")
+            continue
+        for sid, data in item["styles"].items():
+            key = staffcost.cost_key(item, sid)
+            sizes = data.get("sizes") or item.get("sizes") or [""]
+            if not sizes:
+                sizes = [""]
+            for col in data["colors"]:
+                for sz in sizes:
+                    staffcost.unit(key, sz, col["id"])
+
+
+def store_cards_html(items, p, es, buy_label, buy_note, eager_count=0, staff=False):
     cards = []
     for i, item in enumerate(items):
         style, color = storecat.product_default(item)
@@ -2281,7 +2345,36 @@ def store_cards_html(items, p, es, buy_label, buy_note, eager_count=0):
         alt = color["alt_es"] if es else color["alt"]
         pic = store_product_picture(color["image"], alt, p, eager=i < eager_count)
         payload = store_variant_payload(item, p, es)
-        picker = store_picker_html(payload, es)
+        if staff:
+            payload = _staff_payload(item, payload, es)
+        picker_payload = payload if payload and payload.get("styles") else None
+        picker = store_picker_html(picker_payload, es)
+        if staff and payload and not payload.get("styles"):
+            raw = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")
+            picker = f'            <script type="application/json" class="product-data">{raw}</script>\n' + picker
+        if staff:
+            sizes = []
+            if payload and payload.get("styles"):
+                sizes = payload["styles"][style]["sizes"]
+            info = staffcost.unit(
+                staffcost.cost_key(item, style if item.get("picker") == "apparel" else item.get("kind")),
+                default_size(sizes) if sizes else "",
+                color["id"] if item.get("picker") == "apparel" else "",
+            )
+            price_html = (
+                f'            <p class="price"><span data-price>{staffcost.money(info["cents"])}</span> '
+                f'<span class="cost-tag">CMA cost</span></p>\n'
+            )
+            hidden_flag = "" if info["kind"] == "retail_placeholder" else " hidden"
+            flag = (
+                f'            <p class="staff-cost-flag" data-cost-flag{hidden_flag}>'
+                'Retail price. Printful’s public catalog does not list a wholesale cost for this item.'
+                '</p>\n'
+            )
+            action_html = staff_add_html() + flag
+        else:
+            price_html = f"            <p class=\"price\" data-price>{price}</p>\n"
+            action_html = store_buy_html(item, style, color, payload, buy_label, buy_note, es)
         has_views = bool(payload and any(c.get("views") for st in payload["styles"].values() for c in st["colors"]))
         views_label = ("Vistas del producto" if es else "Product views") if item["id"].endswith("polo") else ("Vistas de la gorra" if es else "Cap views")
         thumbs = (
@@ -2300,8 +2393,8 @@ def store_cards_html(items, p, es, buy_label, buy_note, eager_count=0):
             f"            <h3>{name}</h3>\n"
             f"            <p>{desc}</p>\n"
             f"{picker}"
-            f"            <p class=\"price\" data-price>{price}</p>\n"
-            f"{store_buy_html(item, style, color, payload, buy_label, buy_note, es)}"
+            f"{price_html}"
+            f"{action_html}"
             "          </div>\n"
             "        </article>"
         )
@@ -2460,6 +2553,95 @@ def store(p):
     </div>
   </section>
 """
+
+def staff_merch_items():
+    items = []
+    items.extend(storecat.featured_collection()["products"])
+    for coll in storecat.past_collections():
+        items.extend(coll["products"])
+    return items
+
+
+def staff_merch(p):
+    """Unlisted staff request page. English only; not linked anywhere else."""
+    items = staff_merch_items()
+    _check_staff_costs(items)
+    cards = store_cards_html(items, p, False, "", "", eager_count=2, staff=True)
+    names = "".join(
+        f'<option value="{html.escape(n, quote=True)}">{html.escape(n)}</option>'
+        for n in STAFF_NAMES
+    )
+    allowance = staffcost.money(staffcost.ALLOWANCE_CENTS)
+    return f"""
+  <section class="page-hero store-hero staff-hero">
+    <div class="wrap">
+      <p class="eyebrow">Staff only · Not listed</p>
+      <h1>Your $200 in CMA merch.</h1>
+      <p class="lede">Each person can request up to $200 a year in Copper Mountain Air gear, at what CMA pays Printful. Pick any design, size, and color in the store, then send the list to Seth for approval.</p>
+      <p class="staff-allowance">Prices are Printful’s base cost, not the store price. You can still send a request that goes over $200. Seth will contact you about the difference.</p>
+    </div>
+  </section>
+  <div id="staff-merch" data-allowance="{staffcost.ALLOWANCE_CENTS}" data-endpoint="{CONTACT_ENDPOINT}" data-to="{STAFF_MERCH_TO}">
+    <div class="staff-confirm wrap" id="staff-confirm" hidden>
+      <h2>Request sent.</h2>
+      <p>Thanks, <span data-confirm-name></span>. Seth has your list and will follow up if it is over your {allowance} allowance.</p>
+    </div>
+    <div class="staff-summary" id="staff-summary">
+      <div class="wrap staff-summary-inner">
+        <div class="staff-summary-totals">
+          <span class="sum" data-staff-total>$0.00</span>
+          <span class="of">of {allowance} · <span data-staff-count>0 items</span> · <span data-staff-remain>{allowance} left</span></span>
+        </div>
+        <button type="button" class="btn btn-primary" data-staff-review>Review request</button>
+        <p class="staff-warn" data-staff-warn hidden></p>
+      </div>
+    </div>
+    <section class="store-grid-section staff-grid-section" aria-labelledby="staff-lineup">
+      <div class="wrap">
+        <h2 id="staff-lineup" class="visually-hidden">All store merch at CMA cost</h2>
+        <div class="store-grid">
+{cards}
+        </div>
+      </div>
+    </section>
+    <dialog class="staff-dialog" id="staff-review" aria-labelledby="staff-review-title">
+      <form class="form staff-dialog-body" id="staff-merch-form" method="POST" action="{CONTACT_ENDPOINT}">
+        <div class="staff-dialog-scroll">
+          <div class="staff-dialog-head">
+            <h2 id="staff-review-title">Your request</h2>
+            <button type="button" class="staff-close" data-staff-close aria-label="Close">×</button>
+          </div>
+          <ul class="staff-lines" id="staff-lines"></ul>
+          <div class="staff-total-row"><span>Total at CMA cost</span><strong data-staff-total>$0.00</strong></div>
+          <p class="of" data-staff-remain>{allowance} left</p>
+          <p class="staff-warn" data-staff-warn hidden></p>
+          <div class="field">
+            <label for="staff-name">Your name</label>
+            <select id="staff-name" name="name" required>
+              <option value="" selected disabled>Choose your name</option>
+              {names}
+            </select>
+          </div>
+          <div class="field">
+            <label for="staff-email">Email <span class="hint">Optional, so Seth can reply</span></label>
+            <input id="staff-email" name="email" type="email" autocomplete="email" inputmode="email">
+          </div>
+          <div class="field">
+            <label for="staff-notes">Notes <span class="hint">Optional</span></label>
+            <textarea id="staff-notes" name="notes" placeholder="Size help, a deadline, or anything Seth should know"></textarea>
+          </div>
+          <input type="text" name="_honey" id="staff-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        </div>
+        <div class="staff-dialog-foot">
+          <button class="btn btn-primary" type="submit" id="staff-submit">Send request to Seth</button>
+          <p class="note" id="staff-form-status" role="status" aria-live="polite"></p>
+          <p class="note">This sends your list for Seth to approve. It does not place a Printful order.</p>
+        </div>
+      </form>
+    </dialog>
+  </div>
+"""
+
 def main():
     global POSTS
     import pages_es
@@ -2509,6 +2691,9 @@ def main():
     page("store.html", "Store | Copper Mountain Air — Wear KOLS. Rep Nogales.",
          "Official Copper Mountain Air merch and pilot supplies at Nogales International Airport (KOLS). Tees, hoodies, caps, stickers and FBO-counter charts, plotters and logbooks.",
          store)
+    page(f"{STAFF_MERCH_SLUG}/index.html", "Staff merch request | Copper Mountain Air",
+         "Private staff merch request. Not listed on the site.",
+         staff_merch)
     page("gallery.html", "Photo Gallery | Copper Mountain Air at Nogales International Airport (KOLS)",
          "Photos from Nogales International Airport (KOLS) and Copper Mountain Air's first Wings & Wheels on November 8, 2026.",
          gallery_page, gallery_schema(), "website")
@@ -2613,7 +2798,7 @@ def main():
     f404 = os.path.join(OUT, "404.html"); t = open(f404).read()
     open(f404, "w").write(t.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="{SITE_URL}">', 1))
     # sitemap + robots, with hreflang alternates
-    urls = [u for u in PAGES if u != "404.html" and not u.startswith("preview/")]
+    urls = [u for u in PAGES if u != "404.html" and not u.startswith("preview/") and not is_staff_merch(u)]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for u in urls:
@@ -2630,7 +2815,8 @@ def main():
     sm.append("</urlset>")
     open(os.path.join(OUT, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
     robots = ("# PREVIEW: block all crawlers until launch. Remove the Disallow line at launch.\nUser-agent: *\nDisallow: /\n" if PREVIEW
-              else "User-agent: *\nAllow: /\nDisallow: /preview/\n") + f"\nSitemap: {SITE_URL}sitemap.xml\n"
+              else "User-agent: *\nAllow: /\nDisallow: /preview/\n"
+                   f"Disallow: /{STAFF_MERCH_SLUG}/\n") + f"\nSitemap: {SITE_URL}sitemap.xml\n"
     open(os.path.join(OUT, "robots.txt"), "w").write(robots)
     # Custom domain for GitHub Pages (workflow deploy uses the artifact, not the repo root).
     if not PREVIEW:
