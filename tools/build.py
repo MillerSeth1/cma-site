@@ -2071,6 +2071,15 @@ def store_image_sources(slug, p):
     }
 
 
+def staff_simple_sources(rel, p):
+    """One 640px JPEG (staff-page Printful mockups). Every srcset points at it so the
+    <picture> sources stay valid."""
+    href = f"{p}{rel}?v={asset_ver(rel)}"
+    one = f"{href} 640w"
+    return {"slug": rel, "full": href, "sizes": "(max-width: 640px) 100vw, (max-width: 980px) 45vw, 30vw",
+            "avif": one, "webp": one, "jpg": one, "width": 640, "height": 640}
+
+
 def store_product_picture(slug, alt, p, eager=False):
     src = store_image_sources(slug, p)
     alt = html.escape(alt)
@@ -2162,10 +2171,11 @@ def store_variant_payload(item, p, es):
         label = (item.get("style_labels", {}).get(sid) or storecat.STYLE_LABELS[sid])[1 if es else 0]
         colors = []
         for col in data["colors"]:
-            src = store_image_sources(col["image"], p)
+            src = staff_simple_sources(col["simple_img"], p) if col.get("simple_img") else store_image_sources(col["image"], p)
             entry = {
                 "id": col["id"],
-                "label": storecat.COLOR_LABELS.get(col["id"], (col["id"], col["id"]))[1 if es else 0],
+                "label": (col["label"][1 if es else 0] if col.get("label") else
+                          storecat.COLOR_LABELS.get(col["id"], (col["id"], col["id"]))[1 if es else 0]),
                 "alt": col["alt_es"] if es else col["alt"],
                 **src,
             }
@@ -2174,6 +2184,10 @@ def store_variant_payload(item, p, es):
                 entry["views"] = views
             if col.get("staffFile"):
                 entry["staffFile"] = col["staffFile"]
+            if "sizes" in col:
+                entry["sizes"] = col["sizes"]
+            if col.get("pf"):
+                entry["pf"] = col["pf"]
             colors.append(entry)
         sizes = data.get("sizes") or item.get("sizes") or []
         styles[sid] = {
@@ -2297,6 +2311,9 @@ def _staff_payload(item, payload, es):
             st["costCents"] = spec["sizes"]
             if spec.get("by_color"):
                 st["costByColor"] = spec["by_color"]
+            own = (item.get("styles", {}).get(sid) or {}).get("cost_by_color")
+            if own is not None:
+                st["costByColor"] = own
             if spec.get("note"):
                 st["costNote"] = spec["note"]
         return payload
@@ -2333,8 +2350,11 @@ def _check_staff_costs(items):
             if not sizes:
                 sizes = [""]
             for col in data["colors"]:
-                for sz in sizes:
-                    staffcost.unit(key, sz, col["id"])
+                csizes = col.get("sizes") if "sizes" in col else sizes
+                for sz in (csizes or [""]):
+                    got = _staff_unit(item, sid, sz, col["id"])
+                    if not isinstance(got["cents"], int) or got["cents"] <= 0:
+                        raise ValueError(f"bad CMA cost {item['id']} {sid} {col['id']} {sz}")
 
 
 def store_cards_html(items, p, es, buy_label, buy_note, eager_count=0, staff=False):
@@ -2359,8 +2379,8 @@ def store_cards_html(items, p, es, buy_label, buy_note, eager_count=0, staff=Fal
             sizes = []
             if payload and payload.get("styles"):
                 sizes = payload["styles"][style]["sizes"]
-            info = staffcost.unit(
-                staffcost.cost_key(item, style if item.get("picker") == "apparel" else item.get("kind")),
+            info = _staff_unit(
+                item, style if item.get("picker") == "apparel" else item.get("kind"),
                 default_size(sizes) if sizes else "",
                 color["id"] if item.get("picker") == "apparel" else "",
             )
@@ -2664,12 +2684,131 @@ def _add_womens_long_sleeve(items):
     return out
 
 
+# Staff page: every Printful style and in-stock color for each design (Seth, Dec 15: "As many options as
+# possible"). Data comes from tools/staff_allcombos.json, written by /workspace/cma-merch/allcombos/integrate.py.
+# Existing colors keep their mockups; new colors use Printful's own mockup of that exact variant with the
+# matching light or dark ink/thread file. Prices are Printful wholesale per color and size; an existing
+# page price is never raised (lower of the two). Every color carries its Printful product, variant IDs
+# and print file ID so the request email can list them.
+STAFF_ALLCOMBOS_FILE = os.path.join(ROOT, "tools", "staff_allcombos.json")
+STAFF_STYLE_ORDER = ["tee", "long-sleeve", "womens-long-sleeve", "hoodie", "quarter-zip", "jacket", "polo",
+                     "womens-polo", "womens-tee", "womens-hoodie", "youth-tee", "youth-hoodie"]
+STAFF_SIZE_ORDER = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"]
+STAFF_STYLE_WORD = {"tee": "tee", "long-sleeve": "long sleeve tee", "womens-long-sleeve": "women's long sleeve tee",
+                    "hoodie": "hoodie", "quarter-zip": "quarter zip", "jacket": "windbreaker", "polo": "polo",
+                    "womens-polo": "women's polo", "womens-tee": "women's tee", "womens-hoodie": "women's hoodie",
+                    "youth-tee": "youth tee", "youth-hoodie": "youth hoodie"}
+
+
+def _norm_size(z):
+    return "" if z == "One size" else z
+
+
+def _extend_labels(base, sizes):
+    if not base:
+        return {}
+    out = dict(base)
+    prefix = None
+    for z, lab in base.items():
+        if lab.endswith(z) and lab != z:
+            prefix = lab[: -len(z)]
+            break
+    for z in sizes:
+        if z not in out and prefix is not None:
+            out[z] = prefix + z
+    return out
+
+
+def _add_all_combos(items):
+    import copy
+    try:
+        with open(STAFF_ALLCOMBOS_FILE, encoding="utf-8") as fh:
+            ac = json.load(fh)
+    except OSError:
+        return items
+    lab_en, lab_es = {}, {}
+    for it in items:
+        for sid, d in (it.get("styles") or {}).items():
+            if d.get("size_labels_en") and len(d["size_labels_en"]) >= len(lab_en.get(sid, {})):
+                lab_en[sid] = d["size_labels_en"]
+                lab_es[sid] = d.get("size_labels_es") or {}
+    out = []
+    for item in items:
+        spec = ac.get(item["id"])
+        if not spec or item.get("picker") != "apparel":
+            out.append(item)
+            continue
+        item = copy.deepcopy(item)
+        styles = dict(item["styles"])
+        labels = dict(item.get("style_labels", {}))
+        for sid, s in spec.items():
+            data = dict(styles.get(sid) or {})
+            old_cols = {c["id"]: c for c in data.get("colors", [])}
+            old_sizes = list(data.get("sizes") or item.get("sizes") or [])
+            cols, cbc = [], {}
+            word = STAFF_STYLE_WORD.get(sid) or (storecat.STYLE_LABELS.get(item.get("hat") or "", ("cap",))[0].lower())
+            for c in s["colors"]:
+                pf = dict(c["pf"])
+                pf["variants"] = {_norm_size(z): v for z, v in pf["variants"].items()}
+                if c["existing"]:
+                    col = dict(old_cols[c["id"]])
+                    if c.get("unmatched"):
+                        sizes = old_sizes
+                        cbc[c["id"]] = {z: staffcost.unit(s["costKey"], z, c["id"])["cents"] for z in (sizes or [""])}
+                    else:
+                        sizes = [_norm_size(z) for z in c["sizes"]]
+                        cbc[c["id"]] = {_norm_size(z): v for z, v in c["cost"].items()}
+                else:
+                    sizes = [_norm_size(z) for z in c["sizes"]]
+                    alt = f'{c["label"]} {pf["blank"]} {word}, {item["name"]}'
+                    col = {"id": c["id"], "image": "", "simple_img": c["image"],
+                           "label": (c["label"], c["label"]), "alt": alt, "alt_es": alt}
+                    cbc[c["id"]] = {_norm_size(z): v for z, v in c["cost"].items()}
+                col["sizes"] = [z for z in sizes if z]
+                col["pf"] = pf
+                cols.append(col)
+            union = [z for z in STAFF_SIZE_ORDER if any(z in col["sizes"] for col in cols)]
+            data["colors"] = cols
+            data["sizes"] = union
+            data["cost_by_color"] = cbc
+            if sid in lab_en or data.get("size_labels_en"):
+                data["size_labels_en"] = _extend_labels(data.get("size_labels_en") or lab_en.get(sid), union)
+                data["size_labels_es"] = _extend_labels(data.get("size_labels_es") or lab_es.get(sid), union)
+            styles[sid] = data
+            if s.get("newStyle") and sid == "womens-polo":
+                item["desc"] = item["desc"].rstrip() + " Also comes as a Gildan women's piqué polo."
+                item["desc_es"] = item["desc_es"].rstrip() + " También en polo piqué de mujer Gildan."
+            if sid == WLS_STYLE:
+                labels[sid] = ("Women's long sleeve", "Manga larga de mujer")
+        order = {sid: i for i, sid in enumerate(STAFF_STYLE_ORDER)}
+        keys = list(styles)
+        if all(k in order for k in keys):
+            keys.sort(key=lambda k: order[k])
+        item["styles"] = {k: styles[k] for k in keys}
+        item["style_labels"] = labels
+        out.append(item)
+    return out
+
+
+def _staff_unit(item, sid, size, color):
+    """CMA cost of one variant: per-color Printful table when present, else staff_merch_costs."""
+    if item.get("picker") == "apparel":
+        cbc = item["styles"][sid].get("cost_by_color")
+        if cbc is not None:
+            table = cbc.get(color)
+            if table is None or (size or "") not in table:
+                raise KeyError(f"no CMA cost for {item['id']} {sid} {color!r} {size!r}")
+            return {"cents": table[size or ""], "kind": "printful_base"}
+        return staffcost.unit(staffcost.cost_key(item, sid), size, color)
+    return staffcost.unit(item.get("kind"), "", "")
+
+
 def staff_merch_items():
     items = []
     items.extend(storecat.featured_collection()["products"])
     for coll in storecat.past_collections():
         items.extend(coll["products"])
-    return _add_womens_long_sleeve(_staff_polo_cards(items))
+    return _add_all_combos(_add_womens_long_sleeve(_staff_polo_cards(items)))
 
 
 def staff_merch_plain(p):

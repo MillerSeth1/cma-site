@@ -311,33 +311,42 @@
     var styleId = data.defaultStyle;
     var colorId = data.defaultColor;
 
+    // Sizes follow the chosen color: Printful does not stock every size in every color.
+    function refreshSizes() {
+      var style = data.styles[styleId];
+      if (!sizeSel || !style) return;
+      var color = style.colors.filter(function (c) { return c.id === colorId; })[0] || style.colors[0];
+      var sizes = (color && color.sizes && color.sizes.length) ? color.sizes : (style.sizes || []);
+      if (!sizes.length) return;
+      var cur = sizeSel.value;
+      var want = sizes.indexOf(cur) >= 0 ? cur
+        : (sizes.indexOf("M") >= 0 ? "M" : sizes[Math.min(1, sizes.length - 1)]);
+      var labels = style.sizeLabels || {};
+      fillSelect(sizeSel, sizes.map(function (s) { return { id: s, label: labels[s] || s }; }), want);
+      if (sizeSel.parentNode) {
+        var longest = 0;
+        sizes.forEach(function (s) { longest = Math.max(longest, (labels[s] || s).length); });
+        sizeSel.parentNode.classList.toggle("opt-wide", longest > 14);
+      }
+    }
     function onStyle() {
       styleId = styleSel.value;
       var style = data.styles[styleId];
       var keep = style.colors.some(function (c) { return c.id === colorId; });
       colorId = keep ? colorId : style.colors[0].id;
       fillSelect(colorSel, style.colors, colorId);
-      if (sizeSel && style.sizes && style.sizes.length) {
-        var cur = sizeSel.value;
-        var want = style.sizes.indexOf(cur) >= 0 ? cur
-          : (style.sizes.indexOf("M") >= 0 ? "M" : style.sizes[Math.min(1, style.sizes.length - 1)]);
-        var labels = style.sizeLabels || {};
-        fillSelect(sizeSel, style.sizes.map(function (s) { return { id: s, label: labels[s] || s }; }), want);
-        if (sizeSel.parentNode) {
-          var longest = 0;
-          style.sizes.forEach(function (s) { longest = Math.max(longest, (labels[s] || s).length); });
-          sizeSel.parentNode.classList.toggle("opt-wide", longest > 14);
-        }
-      }
+      refreshSizes();
       applyCard(card, data, styleId, colorId);
     }
     function onColor() {
       colorId = colorSel.value;
+      refreshSizes();
       applyCard(card, data, styleId, colorId);
     }
     if (styleSel) styleSel.addEventListener("change", onStyle);
     if (colorSel) colorSel.addEventListener("change", onColor);
     if (sizeSel) sizeSel.addEventListener("change", function () { applyCard(card, data, styleId, colorId); });
+    refreshSizes();
     applyCard(card, data, styleId, colorId);
   }
 
@@ -388,7 +397,12 @@
       sizeLabel: sizeLabel || size,
       unitCents: cents,
       kind: style.costKind || "printful_base",
-      staffFile: color.staffFile || ""
+      staffFile: color.staffFile || "",
+      pfProduct: (color.pf && color.pf.product) || "",
+      pfBlank: (color.pf && color.pf.blank) || "",
+      pfVariant: (color.pf && color.pf.variants && (color.pf.variants[size || ""] || "")) || "",
+      pfFile: (color.pf && color.pf.file) || "",
+      pfPlacement: (color.pf && color.pf.placement) || ""
     };
   }
 
@@ -601,6 +615,13 @@
         retail
       );
       if (row.staffFile) out.push("   STAFF version - Printful file ID " + row.staffFile);
+      if (row.pfFile) {
+        out.push("   Printful product " + row.pfProduct +
+          (row.pfVariant ? ", variant " + row.pfVariant : "") +
+          " · file ID " + row.pfFile + (row.pfPlacement ? " (" + row.pfPlacement + ")" : ""));
+      } else {
+        out.push("   Printful file ID: not on file");
+      }
     });
     out.push("");
     out.push("Notes:");
