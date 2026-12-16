@@ -326,7 +326,8 @@
       size: size,
       sizeLabel: sizeLabel || size,
       unitCents: cents,
-      kind: style.costKind || "printful_base"
+      kind: style.costKind || "printful_base",
+      staffFile: color.staffFile || ""
     };
   }
 
@@ -539,6 +540,7 @@
         " — line " + money(row.unitCents * row.qty) +
         retail
       );
+      if (row.staffFile) out.push("   STAFF version - Printful file ID " + row.staffFile);
     });
     out.push("");
     out.push("Notes:");

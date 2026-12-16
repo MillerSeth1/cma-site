@@ -2172,6 +2172,8 @@ def store_variant_payload(item, p, es):
             views = hat_views(item, sid, col, p, es) or polo_views(sid, col, p, es)
             if views:
                 entry["views"] = views
+            if col.get("staffFile"):
+                entry["staffFile"] = col["staffFile"]
             colors.append(entry)
         sizes = data.get("sizes") or item.get("sizes") or []
         styles[sid] = {
@@ -2555,12 +2557,48 @@ def store(p):
   </section>
 """
 
+# Staff-only STAFF polo cards: same blanks, colors, sizes and CMA cost as the regular polos,
+# with "STAFF" stitched under the left-chest crest. Not shown on the public store.
+STAFF_POLO_FILES = {
+    # color id -> Printful file library id. Light thread on dark shirts, dark thread on light shirts.
+    "dark": "1146718844",
+    "light": "1146718906",
+}
+STAFF_POLO_LIGHT_THREAD_COLORS = {"navy", "black", "red", "steel"}
+
+
+def _staff_polo_cards(items):
+    import copy
+    out = []
+    for item in items:
+        out.append(item)
+        if item["id"] not in ("cma-polo", "cma-womens-polo"):
+            continue
+        card = copy.deepcopy(item)
+        women = item["id"] == "cma-womens-polo"
+        card["id"] = "cma-staff-womens-polo" if women else "cma-staff-polo"
+        card["name"] = "CMA Staff Polo (Women's) - STAFF version" if women else "CMA Staff Polo - STAFF version"
+        card["name_es"] = card["name"]
+        card["desc"] = ("The Copper Mountain Air crest with STAFF stitched underneath, embroidered on the left chest of a "
+                        + ("soft Gildan piqué polo." if women else "premium Port Authority polo.")
+                        + " Staff page only.")
+        card["desc_es"] = card["desc"]
+        style = "womens-polo" if women else "polo"
+        for col in card["styles"][style]["colors"]:
+            col["image"] = ("staff-polo-womens-" if women else "staff-polo-k500-") + col["id"]
+            col.pop("views", None)
+            fid = STAFF_POLO_FILES["dark" if col["id"] in STAFF_POLO_LIGHT_THREAD_COLORS else "light"]
+            col["staffFile"] = fid
+        out.append(card)
+    return out
+
+
 def staff_merch_items():
     items = []
     items.extend(storecat.featured_collection()["products"])
     for coll in storecat.past_collections():
         items.extend(coll["products"])
-    return items
+    return _staff_polo_cards(items)
 
 
 def staff_merch_plain(p):
