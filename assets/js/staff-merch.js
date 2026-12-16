@@ -2,7 +2,7 @@
 (function () {
   var ALLOWANCE = 20000;
   function warnText(overCents) {
-    return "This request exceeds your $200 annual merch allowance by " + money(overCents) + ". Any amount over the allowance is the employee's responsibility.";
+    return "Your selections are " + money(overCents) + " over your $200 annual allowance. Please adjust your items to $200 or less to submit.";
   }
   var root = document.getElementById("staff-merch");
   if (!root) return;
@@ -294,6 +294,10 @@
       el.hidden = !over;
       el.textContent = over ? warnText(total - ALLOWANCE) : "";
     });
+    var submitBtn = document.getElementById("staff-submit");
+    if (submitBtn && submitBtn.textContent !== "Sending…") {
+      submitBtn.disabled = over;
+    }
 
     var list = document.getElementById("staff-lines");
     if (list) {
@@ -412,7 +416,6 @@
 
   function requestText(name, notes) {
     var total = totalCents();
-    var over = total > ALLOWANCE;
     var subject = "Staff merch request - " + name;
     var out = [
       subject,
@@ -420,7 +423,7 @@
       "Staff member: " + name,
       "Allowance: " + money(ALLOWANCE),
       "Total CMA cost: " + money(total),
-      over ? warnText(total - ALLOWANCE) : "Within allowance by: " + money(ALLOWANCE - total),
+      "Remaining allowance: " + money(ALLOWANCE - total),
       "",
       "Items:"
     ];
@@ -437,7 +440,7 @@
     out.push("");
     out.push("Notes:");
     out.push(notes || "(none)");
-    return { subject: subject, body: out.join("\n"), total: total, over: over };
+    return { subject: subject, body: out.join("\n"), total: total };
   }
 
   if (form) {
@@ -450,6 +453,7 @@
         setStatus("Add at least one item.", "err");
         return;
       }
+      if (totalCents() > ALLOWANCE) return;
       if (val("staff-honey")) {
         showConfirm(name);
         return;
@@ -486,7 +490,9 @@
       }).catch(function () {
         setStatus("Sorry, we couldn't send your request just now. Please email " + (root.getAttribute("data-to") || "seth.miller@coppermountainair.com") + " directly.", "err");
       }).finally(function () {
-        if (btn) { btn.disabled = false; btn.textContent = orig; }
+        if (!btn) return;
+        btn.textContent = orig;
+        btn.disabled = totalCents() > ALLOWANCE;
       });
     });
   }

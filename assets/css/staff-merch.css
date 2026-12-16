@@ -48,6 +48,7 @@ dialog.staff-dialog::backdrop{background:rgba(10,20,27,.62)}
 .staff-dialog .form .field{margin-bottom:.85rem}
 .staff-dialog textarea{min-height:4.25rem}
 .staff-dialog .btn{min-height:48px;width:100%;justify-content:center}
+#staff-submit:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.4);box-shadow:none}
 #staff-form-status{min-height:1.2em}
 #staff-form-status.is-ok{color:#1f6b3a}
 #staff-form-status.is-err{color:#8a2a2a}
