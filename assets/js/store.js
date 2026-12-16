@@ -107,9 +107,23 @@
     }
 
     renderThumbs(card, color);
+    fitSizes(card, style, color);
     updateBuy(card, style, color.id);
     card.setAttribute("data-style", styleId);
     card.setAttribute("data-color", color.id);
+  }
+
+  /* Public store: only the sizes that can be bought for this color (color.buySizes). */
+  function fitSizes(card, style, color) {
+    var sizeSel = card.querySelector("[data-opt=size]");
+    var bs = color.buySizes;
+    if (!sizeSel || !bs || !bs.length) return;
+    var have = Array.prototype.map.call(sizeSel.options, function (o) { return o.value; });
+    if (have.join("|") === bs.join("|")) return;
+    var cur = sizeSel.value;
+    var want = bs.indexOf(cur) >= 0 ? cur : (bs.indexOf("M") >= 0 ? "M" : bs[Math.min(1, bs.length - 1)]);
+    var labels = style.sizeLabels || {};
+    fillSelect(sizeSel, bs.map(function (s) { return { id: s, label: labels[s] || s }; }), want);
   }
 
   /* Checkout flag on: point the Buy link at the checkout for the chosen color + size. */

@@ -2186,6 +2186,8 @@ def store_variant_payload(item, p, es):
                 entry["staffFile"] = col["staffFile"]
             if "sizes" in col:
                 entry["sizes"] = col["sizes"]
+            if "buySizes" in col:
+                entry["buySizes"] = col["buySizes"]
             if col.get("pf"):
                 entry["pf"] = col["pf"]
             colors.append(entry)
@@ -2437,6 +2439,50 @@ def _public_all_combos(items):
                     col["label"] = (col["label"][0], storecat.COLOR_LABELS[col["id"]][1])
                 col.pop("pf", None)
                 col.pop("staffFile", None)
+    return _public_buyable_only(out)
+
+
+def _public_buyable_only(items):
+    """Public store shows only what can be bought (Seth, Dec 16): keep a size only when
+    tools/checkout_links.json has a link for it, drop colors with no buyable size, styles with no
+    buyable color, and cards with no buyable style. Per-color buyable sizes go to the picker as
+    "buySizes". With checkout off, nothing is filtered."""
+    if not CHECKOUT_ENABLED:
+        return items
+    links = checkout_links()
+    out = []
+    for item in items:
+        if item.get("picker") != "apparel":
+            out.append(item)
+            continue
+        styles = {}
+        for sid, data in item["styles"].items():
+            style_sizes = list(data.get("sizes") or item.get("sizes") or [])
+            cols = []
+            for col in data.get("colors", []):
+                own = col.pop("sizes", None)
+                cand = [z for z in (own if own else style_sizes) if z in style_sizes or not style_sizes] or [""]
+                if not style_sizes:
+                    cand = [""]
+                buy = [z for z in cand if checkout_key(item["id"], sid, col["id"], z) in links]
+                if not buy:
+                    continue
+                col["buySizes"] = [z for z in buy if z]
+                cols.append(col)
+            if not cols:
+                continue
+            data = dict(data)
+            data["colors"] = cols
+            if style_sizes:
+                data["sizes"] = [z for z in style_sizes if any(z in c["buySizes"] for c in cols)]
+            styles[sid] = data
+        if not styles:
+            continue
+        item = dict(item)
+        item["styles"] = styles
+        if item.get("default_style") not in styles:
+            item.pop("default_style", None)
+        out.append(item)
     return out
 
 
