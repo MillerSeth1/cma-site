@@ -3,6 +3,7 @@
   var ALLOWANCE = 20000;
   var GATE_KEY = "cma-staff-gate";
   var unlockedCode = "";
+  var unlockedName = "";
   function money(cents) {
     var n = Math.abs(cents | 0);
     return (cents < 0 ? "-$" : "$") + Math.floor(n / 100) + "." + String(n % 100).padStart(2, "0");
@@ -36,28 +37,34 @@
     startMerch();
   }
 
-  async function decrypt(code) {
+  function normName(n) {
+    return (n || "").trim().replace(/s+/g, " ").toLowerCase();
+  }
+
+  async function deriveKek(secret, salt, iterations) {
+    var material = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: salt, iterations: iterations, hash: "SHA-256" },
+      material, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
+    );
+  }
+
+  // Vault v2: the catalog is sealed with a random content key, and that key is wrapped once per staff name + code pair.
+  async function decrypt(name, code) {
     var data = vault();
-    if (!data) throw new Error("missing");
-    var material = await crypto.subtle.importKey(
-      "raw",
-      new TextEncoder().encode(code),
-      "PBKDF2",
-      false,
-      ["deriveKey"]
-    );
-    var key = await crypto.subtle.deriveKey(
-      { name: "PBKDF2", salt: b64(data.salt), iterations: data.iterations, hash: "SHA-256" },
-      material,
-      { name: "AES-GCM", length: 256 },
-      false,
-      ["decrypt"]
-    );
-    var plain = await crypto.subtle.decrypt(
-      { name: "AES-GCM", iv: b64(data.iv) },
-      key,
-      b64(data.ciphertext)
-    );
+    if (!data || !data.wraps) throw new Error("missing");
+    var secret = normName(name) + "|" + (code || "").trim();
+    var contentKey = null;
+    for (var i = 0; i < data.wraps.length && !contentKey; i++) {
+      var w = data.wraps[i];
+      try {
+        var kek = await deriveKek(secret, b64(w.salt), data.iterations);
+        var raw = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(w.iv) }, kek, b64(w.key));
+        contentKey = await crypto.subtle.importKey("raw", raw, { name: "AES-GCM" }, false, ["decrypt"]);
+      } catch (e) { contentKey = null; }
+    }
+    if (!contentKey) throw new Error("no match");
+    var plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(data.iv) }, contentKey, b64(data.ciphertext));
     return new TextDecoder().decode(plain);
   }
 
@@ -66,23 +73,25 @@
     if (el) el.textContent = msg || "";
   }
 
-  async function tryCode(code, remember) {
+  async function tryCode(name, code, remember) {
+    var cleanName = (name || "").trim();
     var clean = (code || "").trim();
-    if (!clean) return;
+    if (!cleanName || !clean) return;
     var btn = document.getElementById("staff-gate-submit");
     if (btn) btn.disabled = true;
     gateStatus("Checking…");
     try {
-      var html = await decrypt(clean);
+      var html = await decrypt(cleanName, clean);
       if (remember) {
-        try { sessionStorage.setItem(GATE_KEY, clean); } catch (e) {}
+        try { sessionStorage.setItem(GATE_KEY, JSON.stringify({ n: cleanName, c: clean })); } catch (e) {}
       }
+      unlockedName = cleanName;
       unlockedCode = clean;
       openPage(html);
     } catch (e) {
       try { sessionStorage.removeItem(GATE_KEY); } catch (err) {}
       await new Promise(function (resolve) { setTimeout(resolve, 700); });
-      gateStatus("That code doesn't match.");
+      gateStatus("That name and code don't match.");
       if (btn) btn.disabled = false;
     }
   }
@@ -91,14 +100,16 @@
   if (gate) {
     gate.addEventListener("submit", function (e) {
       e.preventDefault();
+      var nameInput = document.getElementById("staff-name-gate");
       var input = document.getElementById("staff-code");
-      tryCode(input ? input.value : "", true);
+      tryCode(nameInput ? nameInput.value : "", input ? input.value : "", true);
     });
     try {
-      var saved = sessionStorage.getItem(GATE_KEY);
-      if (saved) tryCode(saved, false);
+      var saved = JSON.parse(sessionStorage.getItem(GATE_KEY) || "null");
+      if (saved && saved.n && saved.c) tryCode(saved.n, saved.c, false);
     } catch (e) {}
   }
+
 
   function startMerch() {
   var root = document.getElementById("staff-merch");
@@ -562,7 +573,8 @@
         topic: built.subject,
         message: built.body,
         _honey: val("staff-honey"),
-        staffCode: unlockedCode
+        staffCode: unlockedCode,
+        staffName: unlockedName
       };
       var email = val("staff-email");
       if (email) payload.email = email;

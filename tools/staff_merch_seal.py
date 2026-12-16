@@ -51,7 +51,8 @@ def seal(html, code):
 def load_vault(root):
     with open(vault_path(root), encoding="utf-8") as fh:
         data = json.load(fh)
-    for key in ("kdf", "iterations", "salt", "iv", "ciphertext"):
+    keys = ("kdf", "iterations", "iv", "ciphertext", "wraps") if data.get("v") == 2 else ("kdf", "iterations", "salt", "iv", "ciphertext")
+    for key in keys:
         if key not in data:
             raise ValueError(f"staff merch vault is missing {key}")
     return data

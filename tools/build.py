@@ -2655,22 +2655,26 @@ def staff_vault_for(html):
 
 
 def staff_merch(p):
-    """Unlisted page. The public file is a code prompt plus ciphertext."""
+    """Unlisted page. The public file is a name and 4-digit code prompt plus ciphertext."""
     vault = staff_vault_for(staff_merch_plain(p))
     blob = json.dumps(vault, separators=(",", ":")).replace("<", "\\u003c")
     return f"""
   <section class="page-hero staff-hero staff-gate-hero">
     <div class="wrap">
       <p class="eyebrow">Staff access</p>
-      <h1>Enter the staff code.</h1>
+      <h1>Enter your first name and 4-digit code.</h1>
     </div>
   </section>
   <section class="staff-gate-section" id="staff-gate-section">
     <div class="wrap">
       <form class="form staff-gate" id="staff-gate" autocomplete="off">
         <div class="field">
-          <label for="staff-code">Code</label>
-          <input id="staff-code" name="staff-code" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+          <label for="staff-name-gate">First name</label>
+          <input id="staff-name-gate" name="staff-name-gate" type="text" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label for="staff-code">4-digit code</label>
+          <input id="staff-code" name="staff-code" type="password" inputmode="numeric" pattern="[0-9]{{4}}" maxlength="4" autocomplete="off" required>
         </div>
         <button class="btn btn-primary" type="submit" id="staff-gate-submit">Continue</button>
         <p class="note" id="staff-gate-status" role="status" aria-live="polite"></p>
