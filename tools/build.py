@@ -9,6 +9,7 @@ if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 import store_catalog as storecat
 import staff_merch_costs as staffcost
+import staff_merch_seal as staffseal
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "_site")                       # build output (deployed by GitHub Actions)
@@ -2562,8 +2563,8 @@ def staff_merch_items():
     return items
 
 
-def staff_merch(p):
-    """Unlisted staff request page. English only; not linked anywhere else."""
+def staff_merch_plain(p):
+    """Catalog HTML. Sealed before it is written; never emitted in the clear."""
     items = staff_merch_items()
     _check_staff_costs(items)
     cards = store_cards_html(items, p, False, "", "", eager_count=2, staff=True)
@@ -2642,6 +2643,44 @@ def staff_merch(p):
   </div>
 """
 
+
+def staff_vault_for(html):
+    """Seal with STAFF_MERCH_CODE when it is set; otherwise use the committed vault."""
+    code = os.environ.get("STAFF_MERCH_CODE", "").strip()
+    if code:
+        vault = staffseal.seal(html, code)
+        staffseal.write_vault(ROOT, vault)
+        return vault
+    return staffseal.load_vault(ROOT)
+
+
+def staff_merch(p):
+    """Unlisted page. The public file is a code prompt plus ciphertext."""
+    vault = staff_vault_for(staff_merch_plain(p))
+    blob = json.dumps(vault, separators=(",", ":")).replace("<", "\\u003c")
+    return f"""
+  <section class="page-hero staff-hero staff-gate-hero">
+    <div class="wrap">
+      <p class="eyebrow">Staff access</p>
+      <h1>Enter the staff code.</h1>
+    </div>
+  </section>
+  <section class="staff-gate-section" id="staff-gate-section">
+    <div class="wrap">
+      <form class="form staff-gate" id="staff-gate" autocomplete="off">
+        <div class="field">
+          <label for="staff-code">Code</label>
+          <input id="staff-code" name="staff-code" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+        </div>
+        <button class="btn btn-primary" type="submit" id="staff-gate-submit">Continue</button>
+        <p class="note" id="staff-gate-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <div id="staff-app" hidden></div>
+  <script type="application/json" id="staff-vault">{blob}</script>
+"""
+
 def main():
     global POSTS
     import pages_es
@@ -2691,8 +2730,8 @@ def main():
     page("store.html", "Store | Copper Mountain Air — Wear KOLS. Rep Nogales.",
          "Official Copper Mountain Air merch and pilot supplies at Nogales International Airport (KOLS). Tees, hoodies, caps, stickers and FBO-counter charts, plotters and logbooks.",
          store)
-    page(f"{STAFF_MERCH_SLUG}/index.html", "Staff merch request | Copper Mountain Air",
-         "Private staff merch request. Not listed on the site.",
+    page(f"{STAFF_MERCH_SLUG}/index.html", "Staff access | Copper Mountain Air",
+         "Staff access code.",
          staff_merch)
     page("gallery.html", "Photo Gallery | Copper Mountain Air at Nogales International Airport (KOLS)",
          "Photos from Nogales International Airport (KOLS) and Copper Mountain Air's first Wings & Wheels on November 8, 2026.",

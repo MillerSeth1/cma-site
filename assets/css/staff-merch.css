@@ -1,5 +1,8 @@
 /* Staff merch request. Loaded only on the unlisted page. */
 .staff-hero{padding-top:3.2rem;padding-bottom:6.5rem}
+.staff-gate{max-width:28rem;margin:0}
+.staff-gate-section{padding:1.5rem 0 4rem}
+.staff-gate .btn{min-height:48px}
 .staff-hero h1{font-size:clamp(2.1rem,6vw,3.6rem)}
 .staff-hero .lede{max-width:62ch}
 .staff-allowance{margin:1.1rem 0 0;padding:.9rem 1rem;border-radius:14px;background:rgba(244,231,214,.14);border:1px solid rgba(233,160,106,.35);max-width:68ch}

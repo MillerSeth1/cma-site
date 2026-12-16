@@ -1,9 +1,104 @@
 /* Private staff merch request: pickers, CMA-cost cart, submit. */
 (function () {
   var ALLOWANCE = 20000;
+  var GATE_KEY = "cma-staff-gate";
+  function money(cents) {
+    var n = Math.abs(cents | 0);
+    return (cents < 0 ? "-$" : "$") + Math.floor(n / 100) + "." + String(n % 100).padStart(2, "0");
+  }
   function warnText(overCents) {
     return "Your selections are " + money(overCents) + " over your $200 annual allowance. Please adjust your items to $200 or less to submit.";
   }
+
+  function b64(s) {
+    var bin = atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function vault() {
+    var el = document.getElementById("staff-vault");
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); } catch (e) { return null; }
+  }
+
+  function openPage(html) {
+    var app = document.getElementById("staff-app");
+    var gate = document.getElementById("staff-gate-section");
+    var hero = document.querySelector(".staff-gate-hero");
+    if (!app) return;
+    app.innerHTML = html;
+    app.hidden = false;
+    if (gate) gate.hidden = true;
+    if (hero) hero.hidden = true;
+    startMerch();
+  }
+
+  async function decrypt(code) {
+    var data = vault();
+    if (!data) throw new Error("missing");
+    var material = await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(code),
+      "PBKDF2",
+      false,
+      ["deriveKey"]
+    );
+    var key = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: b64(data.salt), iterations: data.iterations, hash: "SHA-256" },
+      material,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["decrypt"]
+    );
+    var plain = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: b64(data.iv) },
+      key,
+      b64(data.ciphertext)
+    );
+    return new TextDecoder().decode(plain);
+  }
+
+  function gateStatus(msg) {
+    var el = document.getElementById("staff-gate-status");
+    if (el) el.textContent = msg || "";
+  }
+
+  async function tryCode(code, remember) {
+    var clean = (code || "").trim();
+    if (!clean) return;
+    var btn = document.getElementById("staff-gate-submit");
+    if (btn) btn.disabled = true;
+    gateStatus("Checking…");
+    try {
+      var html = await decrypt(clean);
+      if (remember) {
+        try { sessionStorage.setItem(GATE_KEY, clean); } catch (e) {}
+      }
+      openPage(html);
+    } catch (e) {
+      try { sessionStorage.removeItem(GATE_KEY); } catch (err) {}
+      await new Promise(function (resolve) { setTimeout(resolve, 700); });
+      gateStatus("That code doesn't match.");
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  var gate = document.getElementById("staff-gate");
+  if (gate) {
+    gate.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = document.getElementById("staff-code");
+      tryCode(input ? input.value : "", true);
+    });
+    try {
+      var saved = sessionStorage.getItem(GATE_KEY);
+      if (saved) tryCode(saved, false);
+    } catch (e) {}
+  }
+
+  function startMerch() {
   var root = document.getElementById("staff-merch");
   if (!root) return;
   ALLOWANCE = parseInt(root.getAttribute("data-allowance") || "20000", 10) || 20000;
@@ -15,11 +110,6 @@
   var statusEl = document.getElementById("staff-form-status");
   var confirmEl = document.getElementById("staff-confirm");
   var STORE_KEY = "cma-staff-merch-v1";
-
-  function money(cents) {
-    var n = Math.abs(cents | 0);
-    return (cents < 0 ? "-$" : "$") + Math.floor(n / 100) + "." + String(n % 100).padStart(2, "0");
-  }
 
   function parseData(card) {
     var el = card.querySelector("script.product-data");
@@ -512,4 +602,5 @@
 
   load();
   render();
+  }
 })();
