@@ -59,6 +59,14 @@ COSTS = {
             "maroon": _LS_MAROON,
         },
     },
+    # Bella + Canvas 3501 (catalog 356): XS-XL $18.66, 2XL $20.66, every color, read 2026-12-15.
+    # Printful base price includes the front print; left-chest prints are the front placement.
+    "womens-long-sleeve": {
+        "printful_id": 356,
+        "blank": "Bella + Canvas 3501 Unisex Long Sleeve Tee (fitted)",
+        "kind": "printful_base",
+        "sizes": {"XS": 1866, "S": 1866, "M": 1866, "L": 1866, "XL": 1866, "2XL": 2066},
+    },
     "hoodie": {
         "printful_id": 146,
         "blank": "Gildan 18500 Unisex Heavy Blend Hoodie",

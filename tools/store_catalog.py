@@ -50,6 +50,7 @@ STORE_PRICES = {
     # Women's + youth (Printful base, size M: Bella+Canvas 6110 $17.83, AS Colour 4161 $35.19,
     # Gildan 64000B $13.63, Comfort Colors 1467Y $25.45)
     "womens-tee": 30,
+    "womens-long-sleeve": 34,
     "womens-hoodie": 58,
     "youth-tee": 22,
     "youth-hoodie": 40,

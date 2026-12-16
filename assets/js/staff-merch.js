@@ -8,8 +8,36 @@
     var n = Math.abs(cents | 0);
     return (cents < 0 ? "-$" : "$") + Math.floor(n / 100) + "." + String(n % 100).padStart(2, "0");
   }
+  var OWNER = false;
+  var YEAR = String(new Date().getFullYear());
+  var USED = 0;
+  function isOwnerName(n) { return String(n || "").trim().toLowerCase() === "seth"; }
   function warnText(overCents) {
-    return "Your selections are " + money(overCents) + " over your $200 annual allowance. Please adjust your items to $200 or less to submit.";
+    return "Your selections are " + money(overCents) + " over your remaining " + YEAR + " allowance of " + money(ALLOWANCE) + ". Please adjust your items to " + money(ALLOWANCE) + " or less to submit.";
+  }
+  function allowanceUrl(root) {
+    return String(root.getAttribute("data-endpoint") || "").replace(/\/contact\/?$/, "/staff-allowance");
+  }
+  // Ask the relay how much of this person's yearly allowance is left.
+  function loadAllowance(done) {
+    var root = document.getElementById("staff-merch");
+    if (!root || !unlockedName || !unlockedCode) { if (done) done(); return; }
+    if (isOwnerName(unlockedName)) { OWNER = true; if (done) done(); return; }
+    fetch(allowanceUrl(root), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ staffName: unlockedName, staffCode: unlockedCode })
+    }).then(function (res) { return res.ok ? res.json() : null; }).then(function (d) {
+      if (d && d.ok) {
+        if (d.owner) { OWNER = true; }
+        else {
+          OWNER = false;
+          if (d.year) YEAR = String(d.year);
+          USED = d.usedCents | 0;
+          ALLOWANCE = Math.max(0, d.remainingCents | 0);
+        }
+      }
+    }).catch(function () {}).then(function () { if (done) done(); });
   }
 
   function b64(s) {
@@ -25,6 +53,33 @@
     try { return JSON.parse(el.textContent); } catch (e) { return null; }
   }
 
+  function applyAllowanceLabels() {
+    var root = document.getElementById("staff-merch");
+    if (!root) return;
+    var hero = document.querySelector(".staff-hero:not(.staff-gate-hero)");
+    if (OWNER) {
+      root.querySelectorAll(".of").forEach(function (el) {
+        var count = el.querySelector("[data-staff-count]");
+        el.textContent = "Owner order · no allowance · ";
+        if (count) el.appendChild(count);
+      });
+      if (hero) {
+        var h1 = hero.querySelector("h1"); if (h1) h1.textContent = "Owner merch order.";
+        var lede = hero.querySelector(".lede"); if (lede) lede.textContent = "Owner order with no allowance limit. Pick any design, size, and color, then send the list.";
+        var note = hero.querySelector(".staff-allowance"); if (note) note.textContent = "Prices are Printful’s cost, not the store price.";
+      }
+      return;
+    }
+    root.querySelectorAll(".of").forEach(function (el) {
+      var node = el.firstChild;
+      if (node && node.nodeType === 3) node.nodeValue = "of " + money(ALLOWANCE) + " left for " + YEAR + " · ";
+    });
+    if (hero && USED > 0) {
+      var n2 = hero.querySelector(".staff-allowance");
+      if (n2) n2.textContent = "Prices are Printful’s base cost, not the store price. You have " + money(ALLOWANCE) + " left for " + YEAR + " (" + money(USED) + " already used). A request has to total " + money(ALLOWANCE) + " or less before it can be sent.";
+    }
+  }
+
   function openPage(html) {
     var app = document.getElementById("staff-app");
     var gate = document.getElementById("staff-gate-section");
@@ -35,6 +90,12 @@
     if (gate) gate.hidden = true;
     if (hero) hero.hidden = true;
     startMerch();
+    applyAllowanceLabels();
+    loadAllowance(function () {
+      applyAllowanceLabels();
+      var again = document.getElementById("staff-merch");
+      if (again) again.dispatchEvent(new Event("cma-allowance"));
+    });
   }
 
   function normName(n) {
@@ -381,7 +442,7 @@
   function render() {
     var total = totalCents();
     var count = lines.reduce(function (n, row) { return n + row.qty; }, 0);
-    var over = total > ALLOWANCE;
+    var over = !OWNER && total > ALLOWANCE;
     root.querySelectorAll("[data-staff-count]").forEach(function (el) {
       el.textContent = count === 1 ? "1 item" : count + " items";
     });
@@ -390,6 +451,7 @@
     });
     root.querySelectorAll("[data-staff-remain]").forEach(function (el) {
       var left = ALLOWANCE - total;
+      if (OWNER) { el.textContent = ""; return; }
       el.textContent = left >= 0 ? money(left) + " left" : money(total - ALLOWANCE) + " over";
     });
     root.classList.toggle("is-over", over);
@@ -525,9 +587,7 @@
       subject,
       "To: " + (root.getAttribute("data-to") || "seth.miller@coppermountainair.com"),
       "Staff member: " + name,
-      "Allowance: " + money(ALLOWANCE),
       "Total CMA cost: " + money(total),
-      "Remaining allowance: " + money(ALLOWANCE - total),
       "",
       "Items:"
     ];
@@ -558,7 +618,7 @@
         setStatus("Add at least one item.", "err");
         return;
       }
-      if (totalCents() > ALLOWANCE) return;
+      if (!OWNER && totalCents() > ALLOWANCE) return;
       if (val("staff-honey")) {
         showConfirm(name);
         return;
@@ -588,9 +648,11 @@
         return res.json().then(function (data) { return { ok: res.ok, data: data }; }).catch(function () { return { ok: res.ok, data: null }; });
       }).then(function (r) {
         if (r.ok && r.data && r.data.ok) {
+          if (!OWNER && typeof r.data.remainingCents === "number") ALLOWANCE = Math.max(0, r.data.remainingCents);
           showConfirm(name);
         } else if (r.data && r.data.error) {
           setStatus(r.data.error, "err");
+          if (typeof r.data.remainingCents === "number" && !OWNER) { ALLOWANCE = Math.max(0, r.data.remainingCents); render(); applyAllowanceLabels(); }
         } else {
           setStatus("Sorry, we couldn't send your request just now. Please email " + (root.getAttribute("data-to") || "seth.miller@coppermountainair.com") + " directly.", "err");
         }
@@ -599,7 +661,7 @@
       }).finally(function () {
         if (!btn) return;
         btn.textContent = orig;
-        btn.disabled = totalCents() > ALLOWANCE;
+        btn.disabled = !OWNER && totalCents() > ALLOWANCE;
       });
     });
   }
@@ -619,5 +681,13 @@
 
   load();
   render();
+  root.addEventListener("cma-allowance", render);
+  // If unlocked as Seth, make "Seth" available in the staff member list.
+  if (isOwnerName(unlockedName)) {
+    var sel = document.getElementById("staff-name");
+    if (sel && sel.tagName === "SELECT" && !sel.querySelector('option[value="Seth"]')) {
+      var o = document.createElement("option"); o.value = "Seth"; o.textContent = "Seth"; sel.appendChild(o);
+    }
+  }
   }
 })();

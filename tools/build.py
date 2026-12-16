@@ -2593,12 +2593,83 @@ def _staff_polo_cards(items):
     return out
 
 
+# Staff-only "Women's long sleeve" style, added next to each unisex "Long sleeve" option.
+# Blank: Bella + Canvas 3501 (Printful catalog 356). Printful's women's long-sleeve category lists no
+# women's-cut long-sleeve tee (Bella + Canvas 6500 is not offered), and the 3501 is the closest fitted
+# long sleeve; it comes in women's-friendly XS-2XL. Same print files, ink and placement as the unisex
+# long sleeve of that design. Mockups: Printful's own flat front photos of the 3501
+# (cma-merch/womens-ls/build_wls.py). Not shown on the public store.
+WLS_STYLE = "womens-long-sleeve"
+WLS_SIZES = ["XS", "S", "M", "L", "XL", "2XL"]
+WLS_MULTI = ["navy", "black", "maroon", "forest-green", "red", "royal", "military-green"]
+WLS_COLORS = {
+    "ridgeline": ["white"],
+    "left-chest": WLS_MULTI,
+    "collegiate": ["navy"],
+    "greetings": ["white"],
+    "lousy": ["white"],
+    "crosswind": ["navy"],
+    "runway-0422": ["navy"],
+    "sectional": ["white"],
+    "topo": ["navy"],
+    "luggage-tag-tee": ["white"],
+    "line-crew": WLS_MULTI,
+}
+WLS_PHRASE = {
+    "ridgeline": ("printed with a wide mountain ridgeline and the Copper Mountain Air wordmark", "con una línea de montañas y el logotipo de Copper Mountain Air"),
+    "left-chest": ("with a small left-chest Copper Mountain Air crest", "con un pequeño emblema de Copper Mountain Air en el pecho izquierdo"),
+    "collegiate": ("printed with arched NOGALES, ARIZONA and a big KOLS", "con NOGALES en arco, ARIZONA y un KOLS grande"),
+    "greetings": ("printed with the Greetings from Nogales postcard", "con la postal Greetings from Nogales"),
+    "lousy": ("printed with the Nogales lousy t-shirt souvenir stack", "con el clásico recuerdo de Nogales y la camiseta"),
+    "crosswind": ("printed with I survived the Nogales crosswind and a windsock", "con I survived the Nogales crosswind y una manga de viento"),
+    "runway-0422": ("printed with big 04/22 runway numerals and threshold stripes", "con los números de pista 04/22 y franjas de umbral"),
+    "sectional": ("printed with a stylized KOLS sectional chart", "con una carta seccional estilizada de KOLS"),
+    "topo": ("printed with topographic contours around the CMA peak", "con curvas topográficas alrededor de la cumbre de CMA"),
+    "luggage-tag-tee": ("printed with a vintage Nogales airline luggage tag", "con una etiqueta de equipaje antigua de Nogales"),
+    "line-crew": ("with a left-chest Copper Mountain Air Line Crew crest", "con el emblema Line Crew de Copper Mountain Air en el pecho izquierdo"),
+}
+
+
+def _add_womens_long_sleeve(items):
+    import copy
+    out = []
+    for item in items:
+        cols = WLS_COLORS.get(item["id"])
+        if not cols or "long-sleeve" not in item.get("styles", {}):
+            out.append(item)
+            continue
+        item = copy.deepcopy(item)
+        en, es = WLS_PHRASE[item["id"]]
+        colors = []
+        for cid in cols:
+            cen, ces = storecat.COLOR_LABELS[cid]
+            colors.append(storecat.c(
+                cid, f"wls-{item['id']}-{cid}",
+                f"{cen} Bella+Canvas women's long sleeve tee {en}",
+                f"Camiseta de manga larga de mujer Bella+Canvas {ces.lower()} {es}"))
+        new_styles = {}
+        for sid, data in item["styles"].items():
+            new_styles[sid] = data
+            if sid == "long-sleeve":
+                new_styles[WLS_STYLE] = {
+                    "colors": colors, "sizes": WLS_SIZES,
+                    "size_labels_en": {z: f"Women's {z}" for z in WLS_SIZES},
+                    "size_labels_es": {z: f"Mujer {z}" for z in WLS_SIZES},
+                }
+        item["styles"] = new_styles
+        labels = dict(item.get("style_labels", {}))
+        labels[WLS_STYLE] = ("Women's long sleeve", "Manga larga de mujer")
+        item["style_labels"] = labels
+        out.append(item)
+    return out
+
+
 def staff_merch_items():
     items = []
     items.extend(storecat.featured_collection()["products"])
     for coll in storecat.past_collections():
         items.extend(coll["products"])
-    return _staff_polo_cards(items)
+    return _add_womens_long_sleeve(_staff_polo_cards(items))
 
 
 def staff_merch_plain(p):
