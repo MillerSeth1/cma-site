@@ -2578,7 +2578,7 @@ def staff_merch(p):
       <p class="eyebrow">Staff only · Not listed</p>
       <h1>Your $200 in CMA merch.</h1>
       <p class="lede">Each person can request up to $200 a year in Copper Mountain Air gear, at what CMA pays Printful. Pick any design, size, and color in the store, then send the list to Seth for approval.</p>
-      <p class="staff-allowance">Prices are Printful’s base cost, not the store price. You can still send a request that goes over $200. Seth will contact you about the difference.</p>
+      <p class="staff-allowance">Prices are Printful’s base cost, not the store price. You can still send a request that goes over $200. Any amount over the allowance is the employee’s responsibility.</p>
     </div>
   </section>
   <div id="staff-merch" data-allowance="{staffcost.ALLOWANCE_CENTS}" data-endpoint="{CONTACT_ENDPOINT}" data-to="{STAFF_MERCH_TO}">

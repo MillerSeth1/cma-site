@@ -1,7 +1,9 @@
 /* Private staff merch request: pickers, CMA-cost cart, submit. */
 (function () {
   var ALLOWANCE = 20000;
-  var WARN = "Over your $200 allowance. Seth will contact you about the difference.";
+  function warnText(overCents) {
+    return "This request exceeds your $200 annual merch allowance by " + money(overCents) + ". Any amount over the allowance is the employee's responsibility.";
+  }
   var root = document.getElementById("staff-merch");
   if (!root) return;
   ALLOWANCE = parseInt(root.getAttribute("data-allowance") || "20000", 10) || 20000;
@@ -290,7 +292,7 @@
     if (bar) bar.classList.toggle("is-over", over);
     root.querySelectorAll("[data-staff-warn]").forEach(function (el) {
       el.hidden = !over;
-      el.textContent = WARN;
+      el.textContent = over ? warnText(total - ALLOWANCE) : "";
     });
 
     var list = document.getElementById("staff-lines");
@@ -418,7 +420,7 @@
       "Staff member: " + name,
       "Allowance: " + money(ALLOWANCE),
       "Total CMA cost: " + money(total),
-      over ? "Over allowance by: " + money(total - ALLOWANCE) : "Within allowance by: " + money(ALLOWANCE - total),
+      over ? warnText(total - ALLOWANCE) : "Within allowance by: " + money(ALLOWANCE - total),
       "",
       "Items:"
     ];
