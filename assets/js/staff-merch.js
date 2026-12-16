@@ -2,6 +2,7 @@
 (function () {
   var ALLOWANCE = 20000;
   var GATE_KEY = "cma-staff-gate";
+  var unlockedCode = "";
   function money(cents) {
     var n = Math.abs(cents | 0);
     return (cents < 0 ? "-$" : "$") + Math.floor(n / 100) + "." + String(n % 100).padStart(2, "0");
@@ -76,6 +77,7 @@
       if (remember) {
         try { sessionStorage.setItem(GATE_KEY, clean); } catch (e) {}
       }
+      unlockedCode = clean;
       openPage(html);
     } catch (e) {
       try { sessionStorage.removeItem(GATE_KEY); } catch (err) {}
@@ -559,7 +561,8 @@
         company: "Copper Mountain Air",
         topic: built.subject,
         message: built.body,
-        _honey: val("staff-honey")
+        _honey: val("staff-honey"),
+        staffCode: unlockedCode
       };
       var email = val("staff-email");
       if (email) payload.email = email;
