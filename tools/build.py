@@ -2424,10 +2424,31 @@ def store_cards_html(items, p, es, buy_label, buy_note, eager_count=0, staff=Fal
     return "\n".join(cards)
 
 
+def _public_all_combos(items):
+    """Public store: same styles and colors as the staff page (Seth, Dec 16), without the STAFF polo
+    cards. Wholesale costs and Printful IDs stay off the public page; retail prices still come from
+    STORE_PRICES, and checkout links from tools/checkout_links.json."""
+    out = _add_all_combos(_add_womens_long_sleeve(items))
+    for item in out:
+        for data in (item.get("styles") or {}).values():
+            data.pop("cost_by_color", None)
+            for col in data.get("colors", []):
+                if col.get("simple_img") and col["id"] in storecat.COLOR_LABELS:
+                    col["label"] = (col["label"][0], storecat.COLOR_LABELS[col["id"]][1])
+                col.pop("pf", None)
+                col.pop("staffFile", None)
+    return out
+
+
 def store(p):
     es = is_es()
-    featured = storecat.featured_collection()
-    past = storecat.past_collections()
+    featured = dict(storecat.featured_collection())
+    featured["products"] = _public_all_combos(featured["products"])
+    past = []
+    for coll in storecat.past_collections():
+        coll = dict(coll)
+        coll["products"] = _public_all_combos(coll["products"])
+        past.append(coll)
     tagline = storecat.collection_tagline(featured, es=es)
     if es:
         hero_eyebrow, hero_h1 = "Mercancía oficial · KOLS", "Lleva KOLS. Representa Nogales."
