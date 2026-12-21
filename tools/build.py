@@ -145,9 +145,9 @@ SIZES = {"full": "100vw", "half": "(min-width: 860px) 50vw, 100vw", "card": "(mi
 # Blog figures in assets/img/charts/. Approach plates are clickable full-resolution PNGs.
 # The KOLS aerial is a responsive photo (clickable JPEG) with article-fig styling.
 CHARTS = {
-  "rnav-gps-a": {"file": "kols-rnav-gps-a", "w": 1331, "h": 1935,
+  "rnav-gps-a": {"file": "kols-rnav-gps-a", "w": 1323, "h": 1927,
                  "alt": "FAA RNAV (GPS)-A instrument approach procedure for Nogales International Airport (KOLS)"},
-  "vor-b": {"file": "kols-vor-b", "w": 1331, "h": 1928,
+  "vor-b": {"file": "kols-vor-b", "w": 1323, "h": 1920,
             "alt": "FAA VOR-B instrument approach procedure for Nogales International Airport (KOLS)"},
   "airport-aerial": {"file": "kols-aerial", "w": 3840, "h": 2560,
                      "alt": "Aerial photograph of Nogales International Airport (KOLS) showing Runway 04/22, Taxiway A, and the ramp",
