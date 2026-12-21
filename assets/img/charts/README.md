@@ -35,12 +35,13 @@ Current cycle used (built 19 November 2026):
 
 ## FAA instrument approach procedures (`kols-rnav-gps-a.*`, `kols-vor-b.*`)
 
-- Product: d-TPP cycle 2611
-- Effective: 0901Z 29 October 2026 to 0901Z 26 November 2026
-- RNAV (GPS)-A: https://aeronav.faa.gov/d-tpp/2611/06151RA.PDF
-- VOR-B: https://aeronav.faa.gov/d-tpp/2611/06151VB.PDF
+- Product: d-TPP cycle 2612 (SW-4)
+- Effective: 0901Z 26 November 2026 to 0901Z 24 December 2026
+- RNAV (GPS)-A: https://aeronav.faa.gov/d-tpp/2612/06151RA.PDF
+- VOR-B: https://aeronav.faa.gov/d-tpp/2612/06151VB.PDF
 - Catalog: https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/
 - Also linked from https://www.airnav.com/airport/KOLS
+- Used on the KOLS pilot-guide post and the KOLS instrument-approaches post
 
 Approach plates were rendered with `pdftoppm -png -r 250`; white PDF margins
 trimmed only enough to keep the full chart border, header, cycle dates,
