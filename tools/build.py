@@ -2080,8 +2080,7 @@ def staff_simple_sources(rel, p):
             "avif": one, "webp": one, "jpg": one, "width": 640, "height": 640}
 
 
-def store_product_picture(slug, alt, p, eager=False):
-    src = store_image_sources(slug, p)
+def store_picture_html(src, alt, p, eager=False):
     alt = html.escape(alt)
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     zoom = "Ampliar imagen" if is_es() else "Click to enlarge"
@@ -2099,6 +2098,10 @@ def store_product_picture(slug, alt, p, eager=False):
         f'{picture}'
         f'</button>'
     )
+
+
+def store_product_picture(slug, alt, p, eager=False):
+    return store_picture_html(store_image_sources(slug, p), alt, p, eager=eager)
 
 
 HAT_VIEW_KEYS = {
@@ -2368,7 +2371,9 @@ def store_cards_html(items, p, es, buy_label, buy_note, eager_count=0, staff=Fal
         eyebrow = storecat.product_eyebrow(item, style, color["id"], es=es)
         desc = item["desc_es"] if es else item["desc"]
         alt = color["alt_es"] if es else color["alt"]
-        pic = store_product_picture(color["image"], alt, p, eager=i < eager_count)
+        pic = (store_picture_html(staff_simple_sources(color["simple_img"], p), alt, p, eager=i < eager_count)
+               if color.get("simple_img") else
+               store_product_picture(color["image"], alt, p, eager=i < eager_count))
         payload = store_variant_payload(item, p, es)
         if staff:
             payload = _staff_payload(item, payload, es)

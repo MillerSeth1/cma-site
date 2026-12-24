@@ -141,7 +141,7 @@ def styles(**kwargs):
 
 
 PRODUCTS_2026 = [
-    {"id": "ridgeline", "picker": "apparel", "default_style": "tee", "default_color": "natural",
+    {"id": "ridgeline", "picker": "apparel", "default_style": "tee", "default_color": "white",
      "sizes": APPAREL_SIZES,
      "name": "Ridgeline Wordmark", "name_es": "Ridgeline Wordmark",
      "desc": "A wide horizontal mountain and saguaro line, with the CMA mark as the peak and Copper Mountain Air set cleanly beneath.",
@@ -150,9 +150,7 @@ PRODUCTS_2026 = [
          tee=[c("natural", "v2-ridgeline-natural-tee",
                 "Natural tee printed with a wide mountain ridgeline and the Copper Mountain Air wordmark",
                 "Camiseta natural con una línea de montañas y el logotipo de Copper Mountain Air")],
-         **{"long-sleeve": [c("natural", "ridgeline-natural-ls",
-                "Natural long-sleeve shirt printed with a wide mountain ridgeline and the Copper Mountain Air wordmark",
-                "Camiseta de manga larga natural con una línea de montañas y el logotipo de Copper Mountain Air")]},
+         **{"long-sleeve": []},
          hoodie=[c("sand", "ridgeline-sand-hoodie",
                 "Sand hoodie printed with a wide mountain ridgeline and the Copper Mountain Air wordmark",
                 "Sudadera color arena con una línea de montañas y el logotipo de Copper Mountain Air")],
