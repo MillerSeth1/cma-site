@@ -340,8 +340,8 @@ PRODUCTS_2026 = [
     {"id": "tonal-hoodie", "picker": "apparel", "default_style": "hoodie", "default_color": "black",
      "sizes": APPAREL_SIZES,
      "name": "Fuel. Freight. Flight.", "name_es": "Fuel. Freight. Flight.",
-     "desc": "The CMA mark, Copper Mountain Air, and Fuel. Freight. Flight. on heavyweight fleece. Dark colors use light ink; light colors use dark ink. The tee has its own card.",
-     "desc_es": "La marca de CMA, Copper Mountain Air y Fuel. Freight. Flight. sobre felpa de peso pesado. Los colores oscuros usan tinta clara; los colores claros usan tinta oscura. La camiseta tiene su propia tarjeta.",
+     "desc": "The CMA mark, Copper Mountain Air, and Fuel. Freight. Flight. on heavyweight fleece. Black, charcoal, and dark heather use a ghosted gray print; brighter dark colors use white ink; light colors use dark ink. The tee has its own card.",
+     "desc_es": "La marca de CMA, Copper Mountain Air y Fuel. Freight. Flight. sobre felpa de peso pesado. El negro, el carbón y el gris jaspeado oscuro usan un estampado gris tenue; los colores oscuros más vivos usan tinta blanca; los colores claros usan tinta oscura. La camiseta tiene su propia tarjeta.",
      "styles": styles(
          hoodie=[c("black", "v3-monochrome-tonal-hoodie",
                 "Black hoodie with a light Copper Mountain Air mark and the line Fuel. Freight. Flight.",
@@ -350,8 +350,8 @@ PRODUCTS_2026 = [
     {"id": "tonal-tee", "picker": "apparel", "default_style": "tee", "default_color": "black",
      "sizes": APPAREL_SIZES,
      "name": "Fuel. Freight. Flight.", "name_es": "Fuel. Freight. Flight.",
-     "desc": "The same CMA mark, Copper Mountain Air, and Fuel. Freight. Flight. line as the hoodie. Dark colors use light ink; light colors use dark ink.",
-     "desc_es": "La misma marca de CMA, Copper Mountain Air y la línea Fuel. Freight. Flight. de la sudadera. Los colores oscuros usan tinta clara; los colores claros usan tinta oscura.",
+     "desc": "The same CMA mark, Copper Mountain Air, and Fuel. Freight. Flight. line as the hoodie. Black, charcoal, and dark heather use a ghosted gray print; brighter dark colors use white ink; light colors use dark ink.",
+     "desc_es": "La misma marca de CMA, Copper Mountain Air y la línea Fuel. Freight. Flight. de la sudadera. El negro, el carbón y el gris jaspeado oscuro usan un estampado gris tenue; los colores oscuros más vivos usan tinta blanca; los colores claros usan tinta oscura.",
      "styles": styles(
          tee=[c("black", "fuel-freight-flight-tee-black",
                 "Black tee with a light Copper Mountain Air mark and the line Fuel. Freight. Flight.",

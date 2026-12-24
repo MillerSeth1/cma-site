@@ -145,11 +145,17 @@ def pick_variant(product, wanted_names):
                 f"color {wanted_names} not in {product.get('slug')} colors={colors}"
             )
     sized = [v for v in variants if v.get("color") == chosen_color]
+    # Prefer a size that already has both front and back mockups. Printful
+    # sometimes publishes the blank back first, and a one-mockup size would
+    # otherwise win just because it is M or L.
+    preferred = []
     for size in ("M", "L", "S", "XL", "One size", "XS"):
-        for variant in sized:
-            if variant.get("size") == size:
-                return variant
-    return sized[0]
+        preferred.extend(v for v in sized if v.get("size") == size)
+    preferred.extend(v for v in sized if v not in preferred)
+    for variant in preferred:
+        if len(variant.get("mockups") or []) >= 2:
+            return variant
+    return preferred[0] if preferred else sized[0]
 
 
 def as_rgba(im):
