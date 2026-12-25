@@ -203,9 +203,9 @@ PRODUCTS_2026 = [
      "desc": "A tall desert-sunset poster on the back: a perspective runway aimed at the CMA peak, with “Elevate your approach” at the footer.",
      "desc_es": "Un cartel alto de atardecer desértico en la espalda: una pista en perspectiva dirigida a la cumbre de CMA, con “Elevate your approach” al pie.",
      "styles": styles(
-         tee=[c("navy", "v2-back-print-navy-tee",
-                "Back of a navy tee with a tall framed desert sunset and runway leading toward the Copper Mountain Air mark",
-                "Espalda de una camiseta navy con un atardecer desértico enmarcado y una pista que apunta a la marca de Copper Mountain Air")],
+         tee=[c("navy", "runway-approach-navy-tee-front",
+                "Navy tee with the three-line Copper Mountain Air crest on the left chest",
+                "Camiseta navy con el emblema de tres líneas de Copper Mountain Air en el pecho izquierdo")],
      )},
     {"id": "collegiate", "picker": "apparel", "default_style": "tee", "default_color": "vintage-black",
      "sizes": APPAREL_SIZES,

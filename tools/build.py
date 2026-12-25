@@ -2134,6 +2134,35 @@ def hat_views(item, sid, col, p, es):
     return out
 
 
+def runway_views(item, sid, col, p, es):
+    """Front left-chest crest plus the back poster, when both flats were refreshed."""
+    if item.get("id") != "runway-approach":
+        return None
+    front_src = None
+    back_src = None
+    if col.get("image") == "runway-approach-navy-tee-front":
+        front_src = store_image_sources("runway-approach-navy-tee-front", p)
+        back_src = store_image_sources("v2-back-print-navy-tee", p)
+    elif col.get("simple_img", "").endswith("-front-640.jpg"):
+        front_rel = col["simple_img"]
+        back_rel = front_rel.replace("-front-640.jpg", "-640.jpg")
+        if not os.path.exists(os.path.join(ROOT, back_rel)):
+            return None
+        front_src = staff_simple_sources(front_rel, p)
+        back_src = staff_simple_sources(back_rel, p)
+    if not front_src or not back_src:
+        return None
+    base = col["alt_es"] if es else col["alt"]
+    return [
+        {"label": "Frente" if es else "Front",
+         "alt": base if es else base,
+         **front_src},
+        {"label": "Atrás" if es else "Back",
+         "alt": (base + " — vista trasera con el cartel de la pista") if es else (base + " — back view with the runway poster"),
+         **back_src},
+    ]
+
+
 def polo_views(sid, col, p, es):
     """Full polo (front) plus an embroidery close-up of the crest."""
     if sid not in ("polo", "womens-polo"):
@@ -2182,7 +2211,7 @@ def store_variant_payload(item, p, es):
                 "alt": col["alt_es"] if es else col["alt"],
                 **src,
             }
-            views = hat_views(item, sid, col, p, es) or polo_views(sid, col, p, es)
+            views = hat_views(item, sid, col, p, es) or polo_views(sid, col, p, es) or runway_views(item, sid, col, p, es)
             if views:
                 entry["views"] = views
             if col.get("staffFile"):
@@ -2406,7 +2435,7 @@ def store_cards_html(items, p, es, buy_label, buy_note, eager_count=0, staff=Fal
             price_html = f"            <p class=\"price\" data-price>{price}</p>\n"
             action_html = store_buy_html(item, style, color, payload, buy_label, buy_note, es)
         has_views = bool(payload and any(c.get("views") for st in payload["styles"].values() for c in st["colors"]))
-        views_label = ("Vistas del producto" if es else "Product views") if item["id"].endswith("polo") else ("Vistas de la gorra" if es else "Cap views")
+        views_label = ("Vistas del producto" if es else "Product views") if item["id"].endswith("polo") or item["id"] == "runway-approach" else ("Vistas de la gorra" if es else "Cap views")
         thumbs = (
             f'          <div class="media-thumbs" role="group" aria-label="{views_label}"></div>\n'
             if has_views else ""
