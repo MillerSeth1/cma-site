@@ -33,4 +33,6 @@ To change a photo: edit the slot's source in `tools/optimize_images.py`, rerun i
 
 **Rule:** no readable aircraft registration may appear in any published image, and no aircraft may be presented as CMA's. Photos where the tail number is readable (DSC09602, DSC09575 and the other side/tail views) are not used. Check every new aircraft photo at full resolution; blur or crop out any registration (see `REDACT` in `tools/optimize_images.py`).
 
+**Charts** live in `charts/`. Official FAA and USGS excerpts used on KOLS blog posts are documented in `charts/README.md`. The 24 December 2026 Phoenix Sectional crop is stored as `kols-phoenix-sectional-*` (full article figure) and `kols-phoenix-vfr-*` (1200/630 card, hero, and OG image).
+
 **Store merch** images live in `store/` as `<id>-<width>.{avif,webp,jpg}`, made by `tools/optimize_store_images.py` from the local mockup PNGs (kept outside this repo). Outputs are resized, converted to sRGB and saved with no EXIF/ICC metadata, each file under 300 KB. Used on `/store.html`. Do not add aircraft photographs to the store page.

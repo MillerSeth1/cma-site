@@ -15,6 +15,19 @@ Current cycle used (built 19 November 2026):
   (runway 04/22, Nogales VOR/DME OLS, the U.S.–Mexico border, and
   Santa Cruz Valley terrain). Used as the blog hero and index card.
 
+## FAA Phoenix VFR Sectional, 24 December 2026 edition (`kols-phoenix-sectional-*`, `kols-phoenix-vfr-*`)
+
+- Product: Phoenix Sectional Aeronautical Chart
+- Effective: 24 December 2026 (next edition 18 February 2027)
+- Catalog: https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/
+- Source crop: `kols-phoenix-sectional.png` (1700×994), centered on KOLS with
+  the Nogales VOR-DME, Restricted Areas R-2303A/B, the unmarked-balloon caution
+  box, wilderness/sensitive areas, and the U.S.–Mexico border. Used uncropped
+  in the article figure on the KOLS VFR chart-reading post.
+- Card / article hero / OG: 1200/630 crop of that excerpt (`kols-phoenix-vfr-*`).
+- Responsive AVIF/WebP/JPEG derivatives; full JPEG kept for click-through.
+  Not for navigation.
+
 ## USGS/NAIP aerial photograph (`kols-aerial.*`)
 
 - Source: USGS NAIP Plus ImageServer, The National Map
