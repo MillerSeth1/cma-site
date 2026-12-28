@@ -60312,10 +60312,9 @@
 "newStyle": true
 },
 "womens-tee": {
-"product": 1715,
+"product": 360,
 "costKey": "womens-tee",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
@@ -60329,7 +60328,6 @@
 "existing": true,
 "pfName": "Black",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
@@ -60338,37 +60336,72 @@
 "3XL"
 ],
 "cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
 },
 "pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
+"product": 360,
+"blank": "Bella+Canvas 6400",
 "file": 1123520099,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 53966,
-"S": 53981,
-"M": 53997,
-"L": 54013,
-"XL": 54030,
-"2XL": 54045,
-"3XL": 54061
+"S": 10187,
+"M": 10188,
+"L": 10189,
+"XL": 10190,
+"2XL": 10191,
+"3XL": 10192
 }
 }
+},
+{
+"id": "dark-grey-heather",
+"existing": false,
+"pfName": "Dark Grey Heather",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"cost": {
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
+},
+"pf": {
+"product": 360,
+"blank": "Bella+Canvas 6400",
+"file": 1123520099,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 10193,
+"M": 10194,
+"L": 10195,
+"XL": 10196,
+"2XL": 10197,
+"3XL": 10198
+}
+},
+"label": "Dark grey heather",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--dark-grey-heather-640.jpg"
 },
 {
 "id": "navy",
 "existing": true,
 "pfName": "Navy",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
@@ -60377,67 +60410,26 @@
 "3XL"
 ],
 "cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
 },
 "pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
+"product": 360,
+"blank": "Bella+Canvas 6400",
 "file": 1123520099,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 53962,
-"S": 53976,
-"M": 53993,
-"L": 54009,
-"XL": 54026,
-"2XL": 54041,
-"3XL": 54056
-}
-}
-},
-{
-"id": "forest",
-"existing": true,
-"pfName": "Forest",
-"sizes": [
-"XS",
-"S",
-"M",
-"L",
-"XL",
-"2XL",
-"3XL"
-],
-"cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
-},
-"pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
-"file": 1123520099,
-"placement": "front",
-"technique": "dtg",
-"variants": {
-"XS": 53951,
-"S": 53967,
-"M": 53983,
-"L": 53999,
-"XL": 54015,
-"2XL": 54031,
-"3XL": 54047
+"S": 10235,
+"M": 10236,
+"L": 10237,
+"XL": 10238,
+"2XL": 10239,
+"3XL": 10240
 }
 }
 },
@@ -60446,7 +60438,6 @@
 "existing": true,
 "pfName": "Maroon",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
@@ -60455,37 +60446,34 @@
 "3XL"
 ],
 "cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
 },
 "pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
+"product": 360,
+"blank": "Bella+Canvas 6400",
 "file": 1123520099,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 53963,
-"S": 53980,
-"M": 53995,
-"L": 54011,
-"XL": 54028,
-"2XL": 54043,
-"3XL": 54058
+"S": 10230,
+"M": 10231,
+"L": 10232,
+"XL": 10233,
+"2XL": 10234,
+"3XL": 46519
 }
 }
 },
 {
-"id": "dark-grey",
+"id": "forest",
 "existing": true,
-"pfName": "Dark Grey",
+"pfName": "Forest Green",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
@@ -60494,37 +60482,34 @@
 "3XL"
 ],
 "cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
 },
 "pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
+"product": 360,
+"blank": "Bella+Canvas 6400",
 "file": 1123520099,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 53964,
-"S": 53979,
-"M": 53998,
-"L": 54012,
-"XL": 54027,
-"2XL": 54044,
-"3XL": 54062
+"S": 46520,
+"M": 46521,
+"L": 46522,
+"XL": 46523,
+"2XL": 46524,
+"3XL": 46525
 }
 }
 },
 {
-"id": "vintage-navy",
-"existing": true,
-"pfName": "Vintage Navy",
+"id": "heather-navy",
+"existing": false,
+"pfName": "Heather Navy",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
@@ -60533,37 +60518,36 @@
 "3XL"
 ],
 "cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
 },
 "pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
+"product": 360,
+"blank": "Bella+Canvas 6400",
 "file": 1123520099,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 53955,
-"S": 53971,
-"M": 53987,
-"L": 54003,
-"XL": 54020,
-"2XL": 54036,
-"3XL": 54050
-}
+"S": 46544,
+"M": 46545,
+"L": 46546,
+"XL": 46547,
+"2XL": 46548,
+"3XL": 46549
 }
 },
+"label": "Heather navy",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--heather-navy-640.jpg"
+},
 {
-"id": "vintage-brown",
-"existing": true,
-"pfName": "Vintage Brown",
+"id": "military-green",
+"existing": false,
+"pfName": "Military Green",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
@@ -60572,39 +60556,340 @@
 "3XL"
 ],
 "cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
 },
 "pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
+"product": 360,
+"blank": "Bella+Canvas 6400",
+"file": 1123520099,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 46532,
+"M": 46533,
+"L": 46534,
+"XL": 46535,
+"2XL": 46536,
+"3XL": 46537
+}
+},
+"label": "Military green",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--military-green-640.jpg"
+},
+{
+"id": "heather-deep-teal",
+"existing": false,
+"pfName": "Heather Deep Teal",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"cost": {
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
+},
+"pf": {
+"product": 360,
+"blank": "Bella+Canvas 6400",
+"file": 1123520099,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 46550,
+"M": 46551,
+"L": 46552,
+"XL": 46553,
+"2XL": 46554,
+"3XL": 46555
+}
+},
+"label": "Heather deep teal",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--heather-deep-teal-640.jpg"
+},
+{
+"id": "heather-true-royal",
+"existing": false,
+"pfName": "Heather True Royal",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"cost": {
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
+},
+"pf": {
+"product": 360,
+"blank": "Bella+Canvas 6400",
+"file": 1123520099,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 46556,
+"M": 46557,
+"L": 46558,
+"XL": 46559,
+"2XL": 46560,
+"3XL": 46561
+}
+},
+"label": "Heather true royal",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--heather-true-royal-640.jpg"
+},
+{
+"id": "heather-red",
+"existing": false,
+"pfName": "Heather Red",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"cost": {
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
+},
+"pf": {
+"product": 360,
+"blank": "Bella+Canvas 6400",
+"file": 1123520099,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 14268,
+"M": 14269,
+"L": 14270,
+"XL": 14271,
+"2XL": 14272,
+"3XL": 14288
+}
+},
+"label": "Heather red",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--heather-red-640.jpg"
+},
+{
+"id": "mauve",
+"existing": false,
+"pfName": "Mauve",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"cost": {
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
+},
+"pf": {
+"product": 360,
+"blank": "Bella+Canvas 6400",
+"file": 1123520099,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 46507,
+"M": 46508,
+"L": 46509,
+"XL": 46510,
+"2XL": 46511,
+"3XL": 46512
+}
+},
+"label": "Mauve",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--mauve-640.jpg"
+},
+{
+"id": "heather-mauve",
+"existing": false,
+"pfName": "Heather Mauve",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"cost": {
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
+},
+"pf": {
+"product": 360,
+"blank": "Bella+Canvas 6400",
+"file": 1123520099,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 10205,
+"M": 10206,
+"L": 10207,
+"XL": 10208,
+"2XL": 10209,
+"3XL": 13424
+}
+},
+"label": "Heather mauve",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--heather-mauve-640.jpg"
+},
+{
+"id": "leaf",
+"existing": false,
+"pfName": "Leaf",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"cost": {
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
+},
+"pf": {
+"product": 360,
+"blank": "Bella+Canvas 6400",
 "file": 1146919233,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 53953,
-"S": 53969,
-"M": 53984,
-"L": 54000,
-"XL": 54016,
-"2XL": 54032,
-"3XL": 54049
+"S": 10225,
+"M": 10226,
+"L": 10227,
+"XL": 10228,
+"2XL": 10229,
+"3XL": 14285
 }
+},
+"label": "Leaf",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--leaf-640.jpg"
+},
+{
+"id": "heather-blue-lagoon",
+"existing": false,
+"pfName": "Heather Blue Lagoon",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"cost": {
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
+},
+"pf": {
+"product": 360,
+"blank": "Bella+Canvas 6400",
+"file": 1146919233,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 14258,
+"M": 14259,
+"L": 14260,
+"XL": 14261,
+"2XL": 14262,
+"3XL": 14286
 }
+},
+"label": "Heather blue lagoon",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--heather-blue-lagoon-640.jpg"
+},
+{
+"id": "sage",
+"existing": false,
+"pfName": "Sage",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"cost": {
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
+},
+"pf": {
+"product": 360,
+"blank": "Bella+Canvas 6400",
+"file": 1146919233,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 46526,
+"M": 46527,
+"L": 46528,
+"XL": 46529,
+"2XL": 46530,
+"3XL": 46531
+}
+},
+"label": "Sage",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--sage-640.jpg"
 },
 {
 "id": "athletic-heather",
 "existing": false,
 "pfName": "Athletic Heather",
-"label": "Athletic heather",
-"image": "assets/img/store/ac/tonal-tee--womens-tee--athletic-heather-640.jpg",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
@@ -60613,285 +60898,188 @@
 "3XL"
 ],
 "cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 1783,
-"3XL": 2278
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
 },
 "pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
+"product": 360,
+"blank": "Bella+Canvas 6400",
 "file": 1146919233,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 53965,
-"S": 53982,
-"M": 53996,
-"L": 54014,
-"XL": 54029,
-"2XL": 54046,
-"3XL": 54060
+"S": 10176,
+"M": 10177,
+"L": 10178,
+"XL": 10179,
+"2XL": 10180,
+"3XL": 10181
 }
+},
+"label": "Athletic heather",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--athletic-heather-640.jpg"
+},
+{
+"id": "heather-stone",
+"existing": false,
+"pfName": "Heather Stone",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"cost": {
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
+},
+"pf": {
+"product": 360,
+"blank": "Bella+Canvas 6400",
+"file": 1146919233,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 14273,
+"M": 14274,
+"L": 14275,
+"XL": 14276,
+"2XL": 14277,
+"3XL": 14289
 }
+},
+"label": "Heather stone",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--heather-stone-640.jpg"
+},
+{
+"id": "light-violet",
+"existing": false,
+"pfName": "Light Violet",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"cost": {
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
+},
+"pf": {
+"product": 360,
+"blank": "Bella+Canvas 6400",
+"file": 1146919233,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 46538,
+"M": 46539,
+"L": 46540,
+"XL": 46541,
+"2XL": 46542,
+"3XL": 46543
+}
+},
+"label": "Light violet",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--light-violet-640.jpg"
+},
+{
+"id": "pink",
+"existing": false,
+"pfName": "Pink",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"cost": {
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
+},
+"pf": {
+"product": 360,
+"blank": "Bella+Canvas 6400",
+"file": 1146919233,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 10241,
+"M": 10242,
+"L": 10243,
+"XL": 10244,
+"2XL": 10245,
+"3XL": 14158
+}
+},
+"label": "Pink",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--pink-640.jpg"
 },
 {
 "id": "natural",
 "existing": false,
 "pfName": "Natural",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"cost": {
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
+},
+"pf": {
+"product": 360,
+"blank": "Bella+Canvas 6400",
+"file": 1146919233,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 46501,
+"M": 46502,
+"L": 46503,
+"XL": 46504,
+"2XL": 46505,
+"3XL": 46506
+}
+},
 "label": "Natural",
-"image": "assets/img/store/ac/tonal-tee--womens-tee--natural-640.jpg",
-"sizes": [
-"XS",
-"S",
-"M",
-"L",
-"XL",
-"2XL",
-"3XL"
-],
-"cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
-},
-"pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
-"file": 1146919233,
-"placement": "front",
-"technique": "dtg",
-"variants": {
-"XS": 53961,
-"S": 53978,
-"M": 53992,
-"L": 54010,
-"XL": 54024,
-"2XL": 54042,
-"3XL": 54059
-}
-}
-},
-{
-"id": "soft-pink",
-"existing": false,
-"pfName": "Soft Pink",
-"label": "Soft pink",
-"image": "assets/img/store/ac/tonal-tee--womens-tee--soft-pink-640.jpg",
-"sizes": [
-"XS",
-"S",
-"M",
-"L",
-"XL",
-"2XL",
-"3XL"
-],
-"cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
-},
-"pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
-"file": 1146919233,
-"placement": "front",
-"technique": "dtg",
-"variants": {
-"XS": 53960,
-"S": 53977,
-"M": 53994,
-"L": 54008,
-"XL": 54025,
-"2XL": 54040,
-"3XL": 54057
-}
-}
-},
-{
-"id": "toast",
-"existing": false,
-"pfName": "Toast",
-"label": "Toast",
-"image": "assets/img/store/ac/tonal-tee--womens-tee--toast-640.jpg",
-"sizes": [
-"XS",
-"S",
-"M",
-"L",
-"XL",
-"2XL",
-"3XL"
-],
-"cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
-},
-"pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
-"file": 1146919233,
-"placement": "front",
-"technique": "dtg",
-"variants": {
-"XS": 53952,
-"S": 53968,
-"M": 53985,
-"L": 54001,
-"XL": 54017,
-"2XL": 54033,
-"3XL": 54048
-}
-}
-},
-{
-"id": "vintage-black",
-"existing": false,
-"pfName": "Vintage Black",
-"label": "Vintage black",
-"image": "assets/img/store/ac/tonal-tee--womens-tee--vintage-black-640.jpg",
-"sizes": [
-"XS",
-"S",
-"M",
-"L",
-"XL",
-"2XL",
-"3XL"
-],
-"cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
-},
-"pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
-"file": 1123520099,
-"placement": "front",
-"technique": "dtg",
-"variants": {
-"XS": 53958,
-"S": 53975,
-"M": 53991,
-"L": 54007,
-"XL": 54021,
-"2XL": 54039,
-"3XL": 54055
-}
-}
-},
-{
-"id": "vintage-denim",
-"existing": false,
-"pfName": "Vintage Denim",
-"label": "Vintage denim",
-"image": "assets/img/store/ac/tonal-tee--womens-tee--vintage-denim-640.jpg",
-"sizes": [
-"XS",
-"S",
-"M",
-"L",
-"XL",
-"2XL",
-"3XL"
-],
-"cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
-},
-"pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
-"file": 1146919233,
-"placement": "front",
-"technique": "dtg",
-"variants": {
-"XS": 53954,
-"S": 53970,
-"M": 53986,
-"L": 54004,
-"XL": 54019,
-"2XL": 54034,
-"3XL": 54052
-}
-}
-},
-{
-"id": "vintage-red",
-"existing": false,
-"pfName": "Vintage Red",
-"label": "Vintage red",
-"image": "assets/img/store/ac/tonal-tee--womens-tee--vintage-red-640.jpg",
-"sizes": [
-"XS",
-"S",
-"M",
-"L",
-"XL",
-"2XL",
-"3XL"
-],
-"cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
-},
-"pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
-"file": 1123520099,
-"placement": "front",
-"technique": "dtg",
-"variants": {
-"XS": 53956,
-"S": 53972,
-"M": 53988,
-"L": 54002,
-"XL": 54018,
-"2XL": 54035,
-"3XL": 54051
-}
-}
+"image": "assets/img/store/ac/tonal-tee--womens-tee--natural-640.jpg"
 },
 {
 "id": "vintage-white",
 "existing": false,
 "pfName": "Vintage White",
-"label": "Vintage white",
-"image": "assets/img/store/ac/tonal-tee--womens-tee--vintage-white-640.jpg",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
@@ -60900,39 +61088,36 @@
 "3XL"
 ],
 "cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
 },
 "pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
+"product": 360,
+"blank": "Bella+Canvas 6400",
 "file": 1146919233,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 53957,
-"S": 53973,
-"M": 53989,
-"L": 54005,
-"XL": 54023,
-"2XL": 54038,
-"3XL": 54053
+"S": 46513,
+"M": 46514,
+"L": 46515,
+"XL": 46516,
+"2XL": 46517,
+"3XL": 46518
 }
-}
+},
+"label": "Vintage white",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--vintage-white-640.jpg"
 },
 {
 "id": "white",
 "existing": false,
 "pfName": "White",
-"label": "White",
-"image": "assets/img/store/ac/tonal-tee--womens-tee--white-640.jpg",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
@@ -60941,30 +61126,30 @@
 "3XL"
 ],
 "cost": {
-"XS": 1783,
-"S": 1783,
-"M": 1783,
-"L": 1783,
-"XL": 1783,
-"2XL": 2031,
-"3XL": 2278
+"S": 1396,
+"M": 1396,
+"L": 1396,
+"XL": 1396,
+"2XL": 1596,
+"3XL": 1796
 },
 "pf": {
-"product": 1715,
-"blank": "Bella+Canvas 6110",
+"product": 360,
+"blank": "Bella+Canvas 6400",
 "file": 1146919233,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 53959,
-"S": 53974,
-"M": 53990,
-"L": 54006,
-"XL": 54022,
-"2XL": 54037,
-"3XL": 54054
+"S": 10252,
+"M": 10253,
+"L": 10254,
+"XL": 10255,
+"2XL": 10256,
+"3XL": 10257
 }
-}
+},
+"label": "White",
+"image": "assets/img/store/ac/tonal-tee--womens-tee--white-640.jpg"
 }
 ],
 "newStyle": false
@@ -61137,10 +61322,9 @@
 "newStyle": true
 },
 "youth-tee": {
-"product": 1725,
+"product": 307,
 "costKey": "youth-tee",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
@@ -61152,373 +61336,536 @@
 "existing": true,
 "pfName": "Black",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
 "XL"
 ],
 "cost": {
-"XS": 1363,
-"S": 1363,
-"M": 1363,
-"L": 1363,
-"XL": 1363
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
 },
 "pf": {
-"product": 1725,
-"blank": "Gildan 64000B",
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
 "file": 1123520099,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 54269,
-"S": 54266,
-"M": 54218,
-"L": 54260,
-"XL": 54236
+"S": 9430,
+"M": 9431,
+"L": 9432,
+"XL": 9433
 }
 }
+},
+{
+"id": "dark-grey-heather",
+"existing": false,
+"pfName": "Dark Grey Heather",
+"sizes": [
+"S",
+"M",
+"L",
+"XL"
+],
+"cost": {
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
+},
+"pf": {
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
+"file": 1123520099,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 11217,
+"M": 11218,
+"L": 11219,
+"XL": 11220
+}
+},
+"label": "Dark grey heather",
+"image": "assets/img/store/ac/tonal-tee--youth-tee--dark-grey-heather-640.jpg"
 },
 {
 "id": "navy",
 "existing": true,
 "pfName": "Navy",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
 "XL"
 ],
 "cost": {
-"XS": 1363,
-"S": 1363,
-"M": 1363,
-"L": 1363,
-"XL": 1363
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
 },
 "pf": {
-"product": 1725,
-"blank": "Gildan 64000B",
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
 "file": 1123520099,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 54210,
-"S": 54235,
-"M": 54239,
-"L": 54217,
-"XL": 54256
+"S": 9596,
+"M": 9599,
+"L": 9602,
+"XL": 9605
 }
 }
 },
 {
-"id": "purple",
-"existing": true,
-"pfName": "Purple",
+"id": "maroon",
+"existing": false,
+"pfName": "Maroon",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
 "XL"
 ],
 "cost": {
-"XS": 1363,
-"S": 1363,
-"M": 1363,
-"L": 1363,
-"XL": 1363
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
 },
 "pf": {
-"product": 1725,
-"blank": "Gildan 64000B",
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
 "file": 1123520099,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 54246,
-"S": 54247,
-"M": 54249,
-"L": 54243,
-"XL": 54230
+"S": 17608,
+"M": 17609,
+"L": 17610,
+"XL": 17611
 }
-}
+},
+"label": "Maroon",
+"image": "assets/img/store/ac/tonal-tee--youth-tee--maroon-640.jpg"
 },
 {
-"id": "royal",
-"existing": true,
-"pfName": "Royal",
+"id": "forest",
+"existing": false,
+"pfName": "Forest",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
 "XL"
 ],
 "cost": {
-"XS": 1363,
-"S": 1363,
-"M": 1363,
-"L": 1363,
-"XL": 1363
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
 },
 "pf": {
-"product": 1725,
-"blank": "Gildan 64000B",
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
 "file": 1123520099,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 54251,
-"S": 54224,
-"M": 54250,
-"L": 54259,
-"XL": 54232
+"S": 17600,
+"M": 17601,
+"L": 17602,
+"XL": 17603
 }
-}
+},
+"label": "Forest",
+"image": "assets/img/store/ac/tonal-tee--youth-tee--forest-640.jpg"
 },
 {
 "id": "red",
 "existing": true,
 "pfName": "Red",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
 "XL"
 ],
 "cost": {
-"XS": 1363,
-"S": 1363,
-"M": 1363,
-"L": 1363,
-"XL": 1363
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
 },
 "pf": {
-"product": 1725,
-"blank": "Gildan 64000B",
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
 "file": 1123520099,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 54233,
-"S": 54255,
-"M": 54244,
-"L": 54237,
-"XL": 54268
+"S": 10632,
+"M": 10633,
+"L": 10634,
+"XL": 10635
 }
 }
 },
 {
-"id": "charcoal",
+"id": "royal",
 "existing": true,
-"pfName": "Charcoal",
+"pfName": "True Royal",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
 "XL"
 ],
 "cost": {
-"XS": 1363,
-"S": 1363,
-"M": 1363,
-"L": 1363,
-"XL": 1363
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
 },
 "pf": {
-"product": 1725,
-"blank": "Gildan 64000B",
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
 "file": 1123520099,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 54213,
-"S": 54221,
-"M": 54242,
-"L": 54223,
-"XL": 54222
+"S": 11221,
+"M": 11222,
+"L": 11223,
+"XL": 11224
 }
 }
 },
 {
-"id": "daisy",
+"id": "berry",
 "existing": false,
-"pfName": "Daisy",
-"label": "Daisy",
-"image": "assets/img/store/ac/tonal-tee--youth-tee--daisy-640.jpg",
+"pfName": "Berry",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
 "XL"
 ],
 "cost": {
-"XS": 1363,
-"S": 1363,
-"M": 1363,
-"L": 1363,
-"XL": 1363
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
 },
 "pf": {
-"product": 1725,
-"blank": "Gildan 64000B",
-"file": 1146919233,
-"placement": "front",
-"technique": "dtg",
-"variants": {
-"XS": 54212,
-"S": 54241,
-"M": 54215,
-"L": 54253,
-"XL": 54267
-}
-}
-},
-{
-"id": "irish-green",
-"existing": false,
-"pfName": "Irish Green",
-"label": "Irish green",
-"image": "assets/img/store/ac/tonal-tee--youth-tee--irish-green-640.jpg",
-"sizes": [
-"XS",
-"S",
-"M",
-"L",
-"XL"
-],
-"cost": {
-"XS": 1363,
-"S": 1363,
-"M": 1363,
-"L": 1363,
-"XL": 1363
-},
-"pf": {
-"product": 1725,
-"blank": "Gildan 64000B",
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
 "file": 1123520099,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 54220,
-"S": 54225,
-"M": 54226,
-"L": 54264,
-"XL": 54229
-}
+"S": 11209,
+"M": 11210,
+"L": 11211,
+"XL": 11212
 }
 },
+"label": "Berry",
+"image": "assets/img/store/ac/tonal-tee--youth-tee--berry-640.jpg"
+},
 {
-"id": "light-blue",
+"id": "heather-forest",
 "existing": false,
-"pfName": "Light Blue",
-"label": "Light blue",
-"image": "assets/img/store/ac/tonal-tee--youth-tee--light-blue-640.jpg",
+"pfName": "Heather Forest",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
 "XL"
 ],
 "cost": {
-"XS": 1363,
-"S": 1363,
-"M": 1363,
-"L": 1363,
-"XL": 1363
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
 },
 "pf": {
-"product": 1725,
-"blank": "Gildan 64000B",
-"file": 1146919233,
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
+"file": 1123520099,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 54211,
-"S": 54227,
-"M": 54231,
-"L": 54258,
-"XL": 54262
-}
+"S": 9595,
+"M": 9598,
+"L": 9601,
+"XL": 9604
 }
 },
+"label": "Heather forest",
+"image": "assets/img/store/ac/tonal-tee--youth-tee--heather-forest-640.jpg"
+},
 {
-"id": "light-pink",
+"id": "kelly",
 "existing": false,
-"pfName": "Light Pink",
-"label": "Light pink",
-"image": "assets/img/store/ac/tonal-tee--youth-tee--light-pink-640.jpg",
+"pfName": "Kelly",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
 "XL"
 ],
 "cost": {
-"XS": 1363,
-"S": 1363,
-"M": 1363,
-"L": 1363,
-"XL": 1363
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
 },
 "pf": {
-"product": 1725,
-"blank": "Gildan 64000B",
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
+"file": 1123520099,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 10628,
+"M": 10629,
+"L": 10630,
+"XL": 10631
+}
+},
+"label": "Kelly",
+"image": "assets/img/store/ac/tonal-tee--youth-tee--kelly-640.jpg"
+},
+{
+"id": "heather-columbia-blue",
+"existing": false,
+"pfName": "Heather Columbia Blue",
+"sizes": [
+"S",
+"M",
+"L",
+"XL"
+],
+"cost": {
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
+},
+"pf": {
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
 "file": 1146919233,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 54265,
-"S": 54248,
-"M": 54214,
-"L": 54228,
-"XL": 54257
+"S": 10620,
+"M": 10621,
+"L": 10622,
+"XL": 10623
 }
+},
+"label": "Heather Columbia blue",
+"image": "assets/img/store/ac/tonal-tee--youth-tee--heather-columbia-blue-640.jpg"
+},
+{
+"id": "athletic-heather",
+"existing": false,
+"pfName": "Athletic Heather",
+"sizes": [
+"S",
+"M",
+"L",
+"XL"
+],
+"cost": {
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
+},
+"pf": {
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
+"file": 1146919233,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 9594,
+"M": 9597,
+"L": 9600,
+"XL": 9603
 }
+},
+"label": "Athletic heather",
+"image": "assets/img/store/ac/tonal-tee--youth-tee--athletic-heather-640.jpg"
+},
+{
+"id": "mustard",
+"existing": false,
+"pfName": "Mustard",
+"sizes": [
+"S",
+"M",
+"L",
+"XL"
+],
+"cost": {
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
+},
+"pf": {
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
+"file": 1146919233,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 17612,
+"M": 17613,
+"L": 17614,
+"XL": 17615
+}
+},
+"label": "Mustard",
+"image": "assets/img/store/ac/tonal-tee--youth-tee--mustard-640.jpg"
+},
+{
+"id": "pink",
+"existing": false,
+"pfName": "Pink",
+"sizes": [
+"S",
+"M",
+"L",
+"XL"
+],
+"cost": {
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
+},
+"pf": {
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
+"file": 1146919233,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 10616,
+"M": 10617,
+"L": 10618,
+"XL": 10619
+}
+},
+"label": "Pink",
+"image": "assets/img/store/ac/tonal-tee--youth-tee--pink-640.jpg"
+},
+{
+"id": "heather-dust",
+"existing": false,
+"pfName": "Heather Dust",
+"sizes": [
+"S",
+"M",
+"L",
+"XL"
+],
+"cost": {
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
+},
+"pf": {
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
+"file": 1146919233,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 17604,
+"M": 17605,
+"L": 17606,
+"XL": 17607
+}
+},
+"label": "Heather dust",
+"image": "assets/img/store/ac/tonal-tee--youth-tee--heather-dust-640.jpg"
+},
+{
+"id": "natural",
+"existing": false,
+"pfName": "Natural",
+"sizes": [
+"S",
+"M",
+"L",
+"XL"
+],
+"cost": {
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
+},
+"pf": {
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
+"file": 1146919233,
+"placement": "front",
+"technique": "dtg",
+"variants": {
+"S": 22321,
+"M": 22322,
+"L": 22323,
+"XL": 22324
+}
+},
+"label": "Natural",
+"image": "assets/img/store/ac/tonal-tee--youth-tee--natural-640.jpg"
 },
 {
 "id": "white",
 "existing": false,
 "pfName": "White",
-"label": "White",
-"image": "assets/img/store/ac/tonal-tee--youth-tee--white-640.jpg",
 "sizes": [
-"XS",
 "S",
 "M",
 "L",
 "XL"
 ],
 "cost": {
-"XS": 1363,
-"S": 1363,
-"M": 1363,
-"L": 1363,
-"XL": 1363
+"S": 1376,
+"M": 1376,
+"L": 1376,
+"XL": 1376
 },
 "pf": {
-"product": 1725,
-"blank": "Gildan 64000B",
+"product": 307,
+"blank": "Bella+Canvas 3001Y",
 "file": 1146919233,
 "placement": "front",
 "technique": "dtg",
 "variants": {
-"XS": 54254,
-"S": 54252,
-"M": 54263,
-"L": 54245,
-"XL": 54219
+"S": 9426,
+"M": 9427,
+"L": 9428,
+"XL": 9429
 }
-}
+},
+"label": "White",
+"image": "assets/img/store/ac/tonal-tee--youth-tee--white-640.jpg"
 }
 ],
 "newStyle": false

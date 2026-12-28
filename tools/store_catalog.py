@@ -129,6 +129,27 @@ COLOR_LABELS = {
     "vintage-brown": ("Vintage brown", "Marrón vintage"),
     "cranberry": ("Cranberry", "Arándano"),
     "green-camo": ("Green camo", "Camuflaje verde"),
+    # Bella+Canvas 6400 / 3001Y colors on the Fuel. Freight. Flight. women's and youth tees
+    "dark-grey-heather": ("Dark grey heather", "Gris jaspeado oscuro"),
+    "heather-navy": ("Heather navy", "Navy jaspeado"),
+    "heather-deep-teal": ("Heather deep teal", "Verde azulado jaspeado"),
+    "heather-true-royal": ("Heather true royal", "Azul rey jaspeado"),
+    "heather-red": ("Heather red", "Rojo jaspeado"),
+    "mauve": ("Mauve", "Malva"),
+    "heather-mauve": ("Heather mauve", "Malva jaspeado"),
+    "leaf": ("Leaf", "Hoja"),
+    "heather-blue-lagoon": ("Heather blue lagoon", "Laguna azul jaspeado"),
+    "sage": ("Sage", "Salvia"),
+    "heather-stone": ("Heather stone", "Piedra jaspeado"),
+    "light-violet": ("Light violet", "Violeta claro"),
+    "pink": ("Pink", "Rosa"),
+    "vintage-white": ("Vintage white", "Blanco vintage"),
+    "berry": ("Berry", "Baya"),
+    "heather-forest": ("Heather forest", "Verde bosque jaspeado"),
+    "kelly": ("Kelly", "Verde kelly"),
+    "heather-columbia-blue": ("Heather Columbia blue", "Azul Columbia jaspeado"),
+    "mustard": ("Mustard", "Mostaza"),
+    "heather-dust": ("Heather dust", "Polvo jaspeado"),
 }
 
 
@@ -814,13 +835,13 @@ PRINTFUL_NOV27_COLORS = [
      "Camiseta color {c} con la marca de Copper Mountain Air y Fuel. Freight. Flight.",
      ["navy", "dark-chocolate", "purple", "maroon", "forest-green", "dark-heather"]),
     ("tonal-tee", "womens-tee", "pf-fff-womens-tee",
-     "Bella+Canvas 6110 women's heavyweight tee printed with the Copper Mountain Air mark and Fuel. Freight. Flight.",
-     "Camiseta de mujer Bella+Canvas 6110 color {c} con la marca de Copper Mountain Air y Fuel. Freight. Flight.",
-     ["navy", "forest", "maroon", "dark-grey", "vintage-navy", "vintage-brown"]),
+     "Bella+Canvas 6400 women's relaxed tee printed with the Copper Mountain Air mark and Fuel. Freight. Flight.",
+     "Camiseta de mujer Bella+Canvas 6400 color {c} con la marca de Copper Mountain Air y Fuel. Freight. Flight.",
+     ["navy", "forest", "maroon"]),
     ("tonal-tee", "youth-tee", "pf-fff-youth-tee",
-     "Gildan 64000B youth softstyle tee printed with the Copper Mountain Air mark and Fuel. Freight. Flight.",
-     "Camiseta juvenil Gildan 64000B color {c} con la marca de Copper Mountain Air y Fuel. Freight. Flight.",
-     ["navy", "purple", "royal", "red", "charcoal"]),
+     "Bella+Canvas 3001Y youth tee printed with the Copper Mountain Air mark and Fuel. Freight. Flight.",
+     "Camiseta juvenil Bella+Canvas 3001Y color {c} con la marca de Copper Mountain Air y Fuel. Freight. Flight.",
+     ["navy", "royal", "red"]),
     ("dad-hat", "arched", "hat-pf-arched-dad",
      "Yupoong dad hat, front, embroidered with the arched Copper Mountain Air wordmark and CMA mark",
      "Gorra dad Yupoong color {c}, de frente, bordada con Copper Mountain Air en arco y la marca de CMA",
@@ -845,6 +866,52 @@ def _add_printful_nov27_colors(products):
 
 
 _add_printful_nov27_colors(PRODUCTS_2026)
+
+
+def _retarget_fff_bella_tees(products):
+    """Fuel. Freight. Flight. women's and youth tees moved to Bella+Canvas 6400 and 3001Y."""
+    tee = next(p_ for p_ in products if p_["id"] == "tonal-tee")
+    womens = tee["styles"]["womens-tee"]
+    womens["sizes"] = ["S", "M", "L", "XL", "2XL", "3XL"]
+    womens["size_labels_en"] = {s: f"Women's {s}" for s in womens["sizes"]}
+    womens["size_labels_es"] = {s: f"Mujer {s}" for s in womens["sizes"]}
+    for col in womens["colors"]:
+        col["alt"] = col["alt"].replace(
+            "Bella+Canvas 6110 women's heavyweight tee",
+            "Bella+Canvas 6400 women's relaxed tee",
+        )
+        col["alt_es"] = col["alt_es"].replace(
+            "Camiseta de mujer Bella+Canvas 6110",
+            "Camiseta de mujer Bella+Canvas 6400",
+        ).replace(
+            "camiseta de mujer Bella+Canvas 6110",
+            "camiseta de mujer Bella+Canvas 6400",
+        )
+    youth = tee["styles"]["youth-tee"]
+    youth["sizes"] = ["S", "M", "L", "XL"]
+    youth["size_labels_en"] = {
+        "S": "Youth S (6-8)", "M": "Youth M (10-12)",
+        "L": "Youth L (14-16)", "XL": "Youth XL (18-20)",
+    }
+    youth["size_labels_es"] = {
+        "S": "Juvenil S (6-8 años)", "M": "Juvenil M (10-12 años)",
+        "L": "Juvenil L (14-16 años)", "XL": "Juvenil XL (18-20 años)",
+    }
+    for col in youth["colors"]:
+        col["alt"] = col["alt"].replace(
+            "Gildan 64000B youth softstyle tee",
+            "Bella+Canvas 3001Y youth tee",
+        )
+        col["alt_es"] = col["alt_es"].replace(
+            "Camiseta juvenil Gildan 64000B",
+            "Camiseta juvenil Bella+Canvas 3001Y",
+        ).replace(
+            "camiseta juvenil Gildan 64000B",
+            "camiseta juvenil Bella+Canvas 3001Y",
+        )
+
+
+_retarget_fff_bella_tees(PRODUCTS_2026)
 
 
 def product_default(item):
