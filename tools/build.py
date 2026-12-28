@@ -124,6 +124,15 @@ IMG = {
     "w": 2400,
     "h": 1260,
   },
+  # Dec 24, 2026 Phoenix Sectional crop for the KOLS VFR chart-reading post (card / hero / OG).
+  "kols-phoenix-vfr": {
+    "alt": "FAA Phoenix Sectional excerpt around Nogales International Airport (KOLS), effective December 24, 2026",
+    "chart_dir": "assets/img/charts",
+    "prefix": "kols-phoenix-vfr",
+    "widths": [480, 800, 1200, 1600],
+    "w": 1600,
+    "h": 840,
+  },
   "training":   "Yellow taxiway direction signs at Nogales International Airport",
   "charter":    "The runway at Nogales International Airport at dusk",
   "fbo-night":  "Illuminated FBO taxiway sign and taxiway lights at Nogales International Airport at night",
@@ -152,6 +161,9 @@ CHARTS = {
   "airport-aerial": {"file": "kols-aerial", "w": 3840, "h": 2560,
                      "alt": "Aerial photograph of Nogales International Airport (KOLS) showing Runway 04/22, Taxiway A, and the ramp",
                      "kind": "photo", "full_ext": "jpg", "widths": [480, 800, 1200, 1600, 2400]},
+  "phoenix-sectional": {"file": "kols-phoenix-sectional", "w": 1700, "h": 994,
+                        "alt": "FAA Phoenix Sectional excerpt showing Nogales International Airport (KOLS), the Nogales VOR-DME, Restricted Areas R-2303A and B, the unmarked balloon caution box, and the U.S.–Mexico border",
+                        "full_ext": "jpg", "widths": [480, 800, 1200, 1600, 1700]},
 }
 def srcset(slot, p, ext):
     m = MANIFEST[slot]
@@ -273,6 +285,7 @@ IMG_ALT_ES = {
   "cargo-sign": "Primer plano de un letrero amarillo de CARGO en una calle de rodaje del Aeropuerto Internacional de Nogales",
   "kols-guide": "Letrero rojo de la pista 22-4 en el Aeropuerto Internacional de Nogales",
   "kols-sectional": "Carta seccional VFR de Phoenix de la FAA, centrada en el Aeropuerto Internacional de Nogales (KOLS)",
+  "kols-phoenix-vfr": "Extracto de la seccional de Phoenix de la FAA alrededor del Aeropuerto Internacional de Nogales (KOLS), vigente desde el 24 de diciembre de 2026",
   "training": "Letreros amarillos de dirección en calles de rodaje en el Aeropuerto Internacional de Nogales",
   "charter": "La pista del Aeropuerto Internacional de Nogales al anochecer",
   "aero-1920": "Fila de biplanos del 12th Aero Squadron en el pasto de Camp Stephen D. Little, cerca de Nogales, 1920 (U.S. Air Service, dominio público)",
@@ -281,6 +294,7 @@ IMG_ALT_ES = {
   "rnav-gps-a": "Procedimiento de aproximación por instrumentos RNAV (GPS)-A de la FAA para el Aeropuerto Internacional de Nogales (KOLS)",
   "vor-b": "Procedimiento de aproximación por instrumentos VOR-B de la FAA para el Aeropuerto Internacional de Nogales (KOLS)",
   "airport-aerial": "Fotografía aérea del Aeropuerto Internacional de Nogales (KOLS) que muestra la pista 04/22, la calle de rodaje A y la rampa",
+  "phoenix-sectional": "Extracto de la seccional de Phoenix de la FAA que muestra el Aeropuerto Internacional de Nogales (KOLS), el VOR-DME de Nogales, las áreas restringidas R-2303A y B, el recuadro de precaución del globo no marcado y la frontera entre Estados Unidos y México",
   "blog-turkey-flight": "Un pavo silvestre en vuelo con las alas extendidas",
   "blog-fuel-truck": "Un camión de combustible de aviación 100LL abasteciendo una aeronave ligera en el aeropuerto de Lošinj",
   "blog-cargo-loading": "Un contenedor de carga siendo embarcado en una aeronave en el Aeropuerto Internacional de Hong Kong",
@@ -1922,7 +1936,7 @@ def EMPTY_BLOG(p):
 def chart_fig(cid, cap, p):
     meta = CHARTS[cid.strip()]
     src = f'{p}assets/img/charts/{meta["file"]}'
-    if meta.get("kind") == "photo":
+    if meta.get("widths"):
         widths = meta["widths"]
         d, prefix = "assets/img/charts", meta["file"]
         sz = SIZES["article"]
@@ -1936,7 +1950,8 @@ def chart_fig(cid, cap, p):
             f'alt="{html.escape(slot_alt(cid.strip(), meta["alt"]))}" width="{meta["w"]}" height="{meta["h"]}" loading="lazy" decoding="async">'
             f'</picture>'
         )
-        return (f'<figure class="article-fig">'
+        cls = "article-fig" if meta.get("kind") == "photo" else "chart-fig"
+        return (f'<figure class="{cls}">'
                 f'<a href="{full}" target="_blank" rel="noopener">{picture}</a>'
                 f'<figcaption>{cap.strip()}</figcaption></figure>')
     return (f'<figure class="chart-fig">'
