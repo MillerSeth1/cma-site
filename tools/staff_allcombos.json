@@ -73449,5 +73449,146 @@
 ],
 "newStyle": false
 }
+},
+"columbia-soft-shell": {
+"soft-shell": {
+"product": 790,
+"costKey": "soft-shell",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL"
+],
+"colors": [
+{
+"id": "black",
+"existing": true,
+"pfName": "Black",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL"
+],
+"cost": {
+"S": 9952,
+"M": 9952,
+"L": 9952,
+"XL": 9952,
+"2XL": 10152,
+"3XL": 10352,
+"4XL": 10552
+},
+"pf": {
+"product": 790,
+"blank": "Columbia Ascender",
+"file": 1123461428,
+"placement": "embroidery_chest_right",
+"technique": "embroidery",
+"thread": [
+"#FFFFFF",
+"#FFCC00"
+],
+"variants": {
+"S": 21806131,
+"M": 21806132,
+"L": 21806133,
+"XL": 21806134,
+"2XL": 21806135,
+"3XL": 21806136,
+"4XL": 21806137
+}
+}
+},
+{
+"id": "collegiate-navy",
+"existing": true,
+"pfName": "Collegiate navy",
+"sizes": [
+"M",
+"L",
+"XL",
+"2XL",
+"4XL"
+],
+"cost": {
+"M": 9952,
+"L": 9952,
+"XL": 9952,
+"2XL": 10152,
+"4XL": 10552
+},
+"pf": {
+"product": 790,
+"blank": "Columbia Ascender",
+"file": 1123461428,
+"placement": "embroidery_chest_right",
+"technique": "embroidery",
+"thread": [
+"#FFFFFF",
+"#FFCC00"
+],
+"variants": {
+"M": 21806139,
+"L": 21806140,
+"XL": 21806141,
+"2XL": 21806142,
+"4XL": 21806143
+}
+}
+},
+{
+"id": "graphite",
+"existing": true,
+"pfName": "Graphite",
+"sizes": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL"
+],
+"cost": {
+"S": 9952,
+"M": 9952,
+"L": 9952,
+"XL": 9952,
+"2XL": 10152,
+"3XL": 10352,
+"4XL": 10552
+},
+"pf": {
+"product": 790,
+"blank": "Columbia Ascender",
+"file": 1123461428,
+"placement": "embroidery_chest_right",
+"technique": "embroidery",
+"thread": [
+"#FFFFFF",
+"#FFCC00"
+],
+"variants": {
+"S": 21806144,
+"M": 21806145,
+"L": 21806146,
+"XL": 21806147,
+"2XL": 21806148,
+"3XL": 21806149,
+"4XL": 21806150
+}
+}
+}
+],
+"newStyle": false
+}
 }
 }
