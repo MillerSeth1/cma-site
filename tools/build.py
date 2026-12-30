@@ -2928,12 +2928,79 @@ def _staff_unit(item, sid, size, color):
     return staffcost.unit(item.get("kind"), "", "")
 
 
+def _align_staff_items_to_public_store(staff_items, public_items):
+    """Shared staff products use the public store's current colors and buyable sizes.
+    Staff-only STAFF polo cards follow the matching public polo. Printful IDs and
+    CMA costs stay on the staff items."""
+    import copy
+    public = {item["id"]: item for item in public_items}
+    staff_to_public = {
+        "cma-staff-polo": "cma-polo",
+        "cma-staff-womens-polo": "cma-womens-polo",
+    }
+    out = []
+    for item in staff_items:
+        pub = public.get(staff_to_public.get(item["id"], item["id"]))
+        if not pub or item.get("picker") != "apparel" or pub.get("picker") != "apparel":
+            out.append(item)
+            continue
+        item = copy.deepcopy(item)
+        styles = {}
+        for sid, data in item["styles"].items():
+            pub_style = (pub.get("styles") or {}).get(sid)
+            if not pub_style:
+                continue
+            pub_colors = {col["id"]: col for col in pub_style.get("colors", [])}
+            colors = []
+            for col in data.get("colors", []):
+                pub_col = pub_colors.get(col["id"])
+                if not pub_col:
+                    continue
+                col = dict(col)
+                buy = pub_col.get("buySizes")
+                if buy is not None:
+                    col["sizes"] = list(buy)
+                colors.append(col)
+            if not colors:
+                continue
+            data = dict(data)
+            data["colors"] = colors
+            if pub_style.get("sizes"):
+                data["sizes"] = list(pub_style["sizes"])
+            if data.get("cost_by_color"):
+                kept = {}
+                for col in colors:
+                    table = data["cost_by_color"].get(col["id"])
+                    if table is None:
+                        continue
+                    allowed = set(col.get("sizes") or data.get("sizes") or [])
+                    kept[col["id"]] = {
+                        size: cents for size, cents in table.items()
+                        if not allowed or size in allowed or size == ""
+                    }
+                data["cost_by_color"] = kept
+            styles[sid] = data
+        if not styles:
+            continue
+        item["styles"] = styles
+        if item.get("default_style") not in styles:
+            item.pop("default_style", None)
+        default_style = item.get("default_style") or next(iter(styles))
+        color_ids = {col["id"] for col in styles[default_style]["colors"]}
+        if item.get("default_color") not in color_ids:
+            item["default_color"] = styles[default_style]["colors"][0]["id"]
+        out.append(item)
+    return out
+
+
 def staff_merch_items():
     items = []
     items.extend(storecat.featured_collection()["products"])
     for coll in storecat.past_collections():
         items.extend(coll["products"])
-    return _add_all_combos(_add_womens_long_sleeve(_staff_polo_cards(items)))
+    public_items = _public_all_combos(items)
+    staff_items = _add_all_combos(_add_womens_long_sleeve(_staff_polo_cards(items)))
+    return _align_staff_items_to_public_store(staff_items, public_items)
 
 
 def staff_merch_plain(p):
