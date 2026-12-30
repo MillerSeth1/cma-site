@@ -2256,6 +2256,8 @@ def store_variant_payload(item, p, es, staff=False):
             "sizeLabels": data.get("size_labels_es" if es else "size_labels_en") or {},
             "colors": colors,
         }
+        if item.get("price_by_size"):
+            styles[sid]["priceBySize"] = dict(item["price_by_size"])
         if CHECKOUT_ENABLED:
             links = checkout_links()
             styles[sid]["links"] = {

@@ -68,6 +68,7 @@ STYLE_LABELS = {
     "hoodie": ("Hoodie", "Sudadera"),
     "quarter-zip": ("Quarter-zip", "Quarter-zip"),
     "jacket": ("Jacket", "Chaqueta"),
+    "soft-shell": ("Jacket", "Chaqueta"),
     "polo": ("Polo", "Polo"),
     "womens-polo": ("Women's polo", "Polo de mujer"),
     "snapback": ("Snapback", "Snapback"),
@@ -125,6 +126,8 @@ COLOR_LABELS = {
     "dark-chocolate": ("Dark chocolate", "Chocolate oscuro"),
     "purple": ("Purple", "Morado"),
     "dark-grey": ("Dark grey", "Gris oscuro"),
+    "collegiate-navy": ("Collegiate navy", "Navy universitario"),
+    "graphite": ("Graphite", "Grafito"),
     "vintage-navy": ("Vintage navy", "Navy vintage"),
     "vintage-brown": ("Vintage brown", "Marrón vintage"),
     "cranberry": ("Cranberry", "Arándano"),
@@ -155,6 +158,27 @@ COLOR_LABELS = {
 
 def c(cid, image, alt, alt_es):
     return {"id": cid, "image": image, "alt": alt, "alt_es": alt_es}
+
+
+def _columbia_soft_shell_color(cid, en, es, sizes, variants):
+    """One Columbia Ascender color. Collegiate navy omits supplier-unavailable sizes."""
+    col = c(
+        cid,
+        f"cma-crest-columbia-soft-shell-{cid}",
+        f"{en} Columbia soft shell jacket with an embroidered Copper Mountain Air crest on the right chest",
+        f"Chaqueta soft shell Columbia {es} con un emblema bordado de Copper Mountain Air en el pecho derecho",
+    )
+    col["sizes"] = list(sizes)
+    col["pf"] = {
+        "product": 790,
+        "blank": "Columbia Ascender",
+        "file": 1123461428,
+        "placement": "embroidery_chest_right",
+        "technique": "embroidery",
+        "thread": ["#FFFFFF", "#FFCC00"],
+        "variants": dict(variants),
+    }
+    return col
 
 
 def styles(**kwargs):
@@ -404,6 +428,31 @@ PRODUCTS_2026 = [
          ],
      )},
 
+
+    {"id": "columbia-soft-shell", "picker": "apparel", "default_style": "soft-shell", "default_color": "black",
+     "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+     "price": "108.99",
+     "price_by_size": {"S": "108.99", "M": "108.99", "L": "108.99", "XL": "108.99", "2XL": "110.99", "3XL": "112.99", "4XL": "114.99"},
+     "note": "Embroidered right chest", "note_es": "Bordado en el pecho derecho",
+     "name": "CMA Crest Columbia Soft Shell Jacket", "name_es": "Chaqueta soft shell Columbia con emblema CMA",
+     "desc": "The Copper Mountain Air crest, embroidered in white and gold on the right chest of a Columbia Ascender soft shell. Water-resistant and wind-resistant.",
+     "desc_es": "El emblema de Copper Mountain Air, bordado en blanco y dorado en el pecho derecho de una soft shell Columbia Ascender. Resistente al agua y al viento.",
+     "styles": {"soft-shell": {"colors": [
+         _columbia_soft_shell_color("black", "Black", "negra",
+             ["S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+             {"S": 21806131, "M": 21806132, "L": 21806133, "XL": 21806134, "2XL": 21806135, "3XL": 21806136, "4XL": 21806137}),
+         _columbia_soft_shell_color("collegiate-navy", "Collegiate navy", "navy universitario",
+             ["M", "L", "XL", "2XL", "4XL"],
+             {"M": 21806139, "L": 21806140, "XL": 21806141, "2XL": 21806142, "4XL": 21806143}),
+         _columbia_soft_shell_color("graphite", "Graphite", "grafito",
+             ["S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+             {"S": 21806144, "M": 21806145, "L": 21806146, "XL": 21806147, "2XL": 21806148, "3XL": 21806149, "4XL": 21806150}),
+     ], "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+        "cost_by_color": {
+            "black": {"S": 9952, "M": 9952, "L": 9952, "XL": 9952, "2XL": 10152, "3XL": 10352, "4XL": 10552},
+            "collegiate-navy": {"M": 9952, "L": 9952, "XL": 9952, "2XL": 10152, "4XL": 10552},
+            "graphite": {"S": 9952, "M": 9952, "L": 9952, "XL": 9952, "2XL": 10152, "3XL": 10352, "4XL": 10552},
+        }}}},
 
     {"id": 'ridgeline-cap', "picker": "apparel", "default_style": "dad-hat", "default_color": 'khaki',
      "sizes": [],

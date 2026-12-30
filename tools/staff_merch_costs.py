@@ -85,6 +85,14 @@ COSTS = {
         "kind": "printful_base",
         "sizes": {"S": 2076, "M": 2076, "L": 2076, "XL": 2076, "2XL": 2276},
     },
+    # Columbia Ascender 212483 (Printful catalog 790). Owner costs 2026-12-30:
+    # S–XL $96.57, 2XL $98.57, 3XL $100.57, 4XL $102.57, plus $2.95 embroidery.
+    "soft-shell": {
+        "printful_id": 790,
+        "blank": "Men's Columbia Soft Shell Jacket | Ascender 212483",
+        "kind": "printful_base",
+        "sizes": {"S": 9952, "M": 9952, "L": 9952, "XL": 9952, "2XL": 10152, "3XL": 10352, "4XL": 10552},
+    },
     "polo": {
         "printful_id": 340,
         "blank": "Port Authority K500 Premium Polo",

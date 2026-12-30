@@ -109,6 +109,11 @@
     renderThumbs(card, color);
     fitSizes(card, style, color);
     updateBuy(card, style, color.id);
+    if (priceEl && style.priceBySize) {
+      var sizeSel = card.querySelector("[data-opt=size]");
+      var size = sizeSel ? sizeSel.value : "";
+      if (style.priceBySize[size]) priceEl.textContent = "$" + style.priceBySize[size];
+    }
     card.setAttribute("data-style", styleId);
     card.setAttribute("data-color", color.id);
   }
