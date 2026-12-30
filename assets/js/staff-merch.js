@@ -11,7 +11,13 @@
   var OWNER = false;
   var YEAR = String(new Date().getFullYear());
   var USED = 0;
-  function isOwnerName(n) { return String(n || "").trim().toLowerCase() === "seth"; }
+  function ownerDisplayName(n) {
+    var key = String(n || "").trim().toLowerCase();
+    if (key === "seth") return "Seth";
+    if (key === "gisela") return "Gisela";
+    return "";
+  }
+  function isOwnerName(n) { return !!ownerDisplayName(n); }
   function warnText(overCents) {
     return "Your selections are " + money(overCents) + " over your remaining " + YEAR + " allowance of " + money(ALLOWANCE) + ". Please adjust your items to " + money(ALLOWANCE) + " or less to submit.";
   }
@@ -703,11 +709,12 @@
   load();
   render();
   root.addEventListener("cma-allowance", render);
-  // If unlocked as Seth, make "Seth" available in the staff member list.
+  // Owner logins are not in the staff dropdown. Add the unlocked owner name so the request can say that name.
   if (isOwnerName(unlockedName)) {
+    var ownerName = ownerDisplayName(unlockedName);
     var sel = document.getElementById("staff-name");
-    if (sel && sel.tagName === "SELECT" && !sel.querySelector('option[value="Seth"]')) {
-      var o = document.createElement("option"); o.value = "Seth"; o.textContent = "Seth"; sel.appendChild(o);
+    if (sel && sel.tagName === "SELECT" && ownerName && !sel.querySelector('option[value="' + ownerName + '"]')) {
+      var o = document.createElement("option"); o.value = ownerName; o.textContent = ownerName; sel.appendChild(o);
     }
   }
   }
