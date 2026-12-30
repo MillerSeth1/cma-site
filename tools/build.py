@@ -2065,13 +2065,19 @@ def store_image_rel(slug, w, ext):
     return f"assets/img/store/{slug}-{w}.{ver}.{ext}"
 
 
-def store_image_sources(slug, p):
-    """Store image URLs use a content-hash filename so caches cannot keep an old mockup."""
+def store_image_sources(slug, p, hashed=True):
+    """Store image URLs use a content-hash filename so caches cannot keep an old mockup.
+    The staff catalog is sealed in tools/staff_merch_vault.json and is not rebuilt on
+    deploy, so staff URLs keep the stable filename plus a query hash. A later mockup
+    refresh then still resolves even if the vault is not resealed."""
     widths = STORE_IMG_WIDTHS
     sizes = "(max-width: 640px) 100vw, (max-width: 980px) 45vw, 30vw"
     mid = widths[-1]
     def href(w, ext):
-        return f"{p}{store_image_rel(slug, w, ext)}"
+        if hashed:
+            return f"{p}{store_image_rel(slug, w, ext)}"
+        rel = f"assets/img/store/{slug}-{w}.{ext}"
+        return f"{p}{rel}?v={asset_ver(rel)}"
     def ss(ext):
         return ", ".join(f"{href(w, ext)} {w}w" for w in widths)
     return {
@@ -2115,8 +2121,8 @@ def store_picture_html(src, alt, p, eager=False):
     )
 
 
-def store_product_picture(slug, alt, p, eager=False):
-    return store_picture_html(store_image_sources(slug, p), alt, p, eager=eager)
+def store_product_picture(slug, alt, p, eager=False, hashed=True):
+    return store_picture_html(store_image_sources(slug, p, hashed=hashed), alt, p, eager=eager)
 
 
 HAT_VIEW_KEYS = {
@@ -2133,31 +2139,31 @@ HAT_VIEW_KEYS = {
 }
 
 
-def hat_views(item, sid, col, p, es):
+def hat_views(item, sid, col, p, es, hashed=True):
     """Front (the embroidered design) plus side and back photos of the same blank."""
     key = HAT_VIEW_KEYS.get((item.get("hat") or sid, col["id"]))
     if not key or not col["image"].startswith("hat-pf-"):
         return None
     base = col["alt_es"] if es else col["alt"]
-    out = [{"label": "Frente" if es else "Front", "alt": base, **store_image_sources(col["image"], p)}]
+    out = [{"label": "Frente" if es else "Front", "alt": base, **store_image_sources(col["image"], p, hashed=hashed)}]
     for view, en, sp in (("side", "Side", "Lado"), ("back", "Back", "Atrás")):
         out.append({
             "label": sp if es else en,
             "alt": f"{base} — {'vista ' + ('lateral' if view == 'side' else 'trasera') if es else view + ' view'}",
-            **store_image_sources(f"hat-view-{key}-{view}", p),
+            **store_image_sources(f"hat-view-{key}-{view}", p, hashed=hashed),
         })
     return out
 
 
-def runway_views(item, sid, col, p, es):
+def runway_views(item, sid, col, p, es, hashed=True):
     """Front left-chest crest plus the back poster, when both flats were refreshed."""
     if item.get("id") != "runway-approach":
         return None
     front_src = None
     back_src = None
     if col.get("image") == "runway-approach-navy-tee-front":
-        front_src = store_image_sources("runway-approach-navy-tee-front", p)
-        back_src = store_image_sources("v2-back-print-navy-tee", p)
+        front_src = store_image_sources("runway-approach-navy-tee-front", p, hashed=hashed)
+        back_src = store_image_sources("v2-back-print-navy-tee", p, hashed=hashed)
     elif col.get("simple_img", "").endswith("-front-640.jpg"):
         front_rel = col["simple_img"]
         back_rel = front_rel.replace("-front-640.jpg", "-640.jpg")
@@ -2178,7 +2184,7 @@ def runway_views(item, sid, col, p, es):
     ]
 
 
-def polo_views(sid, col, p, es):
+def polo_views(sid, col, p, es, hashed=True):
     """Full polo (front) plus an embroidery close-up of the crest."""
     if sid not in ("polo", "womens-polo"):
         return None
@@ -2187,10 +2193,10 @@ def polo_views(sid, col, p, es):
         # Printful's own photo only (no embroidery close-up exists for this color): single view
         return None
     return [
-        {"label": "Polo" if es else "Polo", "alt": base, **store_image_sources(col["image"], p)},
+        {"label": "Polo" if es else "Polo", "alt": base, **store_image_sources(col["image"], p, hashed=hashed)},
         {"label": "Bordado" if es else "Embroidery",
          "alt": base + (" — primer plano del bordado" if es else " — embroidery close-up"),
-         **store_image_sources(col["image"] + "-closeup", p)},
+         **store_image_sources(col["image"] + "-closeup", p, hashed=hashed)},
     ]
 
 
@@ -2209,16 +2215,17 @@ def checkout_key(product, style, color, size=""):
     return "|".join([product, style, color, size or ""])
 
 
-def store_variant_payload(item, p, es):
+def store_variant_payload(item, p, es, staff=False):
     """JSON for the garment picker: every style/color carries its mockup URLs."""
     if item.get("picker") != "apparel":
         return None
     styles = {}
+    hashed = not staff
     for sid, data in item["styles"].items():
         label = (item.get("style_labels", {}).get(sid) or storecat.STYLE_LABELS[sid])[1 if es else 0]
         colors = []
         for col in data["colors"]:
-            src = staff_simple_sources(col["simple_img"], p) if col.get("simple_img") else store_image_sources(col["image"], p)
+            src = staff_simple_sources(col["simple_img"], p) if col.get("simple_img") else store_image_sources(col["image"], p, hashed=hashed)
             entry = {
                 "id": col["id"],
                 "label": (col["label"][1 if es else 0] if col.get("label") else
@@ -2226,7 +2233,9 @@ def store_variant_payload(item, p, es):
                 "alt": col["alt_es"] if es else col["alt"],
                 **src,
             }
-            views = hat_views(item, sid, col, p, es) or polo_views(sid, col, p, es) or runway_views(item, sid, col, p, es)
+            views = (hat_views(item, sid, col, p, es, hashed=hashed)
+                     or polo_views(sid, col, p, es, hashed=hashed)
+                     or runway_views(item, sid, col, p, es, hashed=hashed))
             if views:
                 entry["views"] = views
             if col.get("staffFile"):
@@ -2417,8 +2426,8 @@ def store_cards_html(items, p, es, buy_label, buy_note, eager_count=0, staff=Fal
         alt = color["alt_es"] if es else color["alt"]
         pic = (store_picture_html(staff_simple_sources(color["simple_img"], p), alt, p, eager=i < eager_count)
                if color.get("simple_img") else
-               store_product_picture(color["image"], alt, p, eager=i < eager_count))
-        payload = store_variant_payload(item, p, es)
+               store_product_picture(color["image"], alt, p, eager=i < eager_count, hashed=not staff))
+        payload = store_variant_payload(item, p, es, staff=staff)
         if staff:
             payload = _staff_payload(item, payload, es)
         picker_payload = payload if payload and payload.get("styles") else None
